@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Lumio.WinUI.Controls.SettingsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="using:Lumio.WinUI.Helpers"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:Lumio.WinUI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Lumio.WinUI.Models"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:xaml="using:Microsoft.UI.Xaml"
+    x:Uid="SettingsDialog"
+    DefaultButton="Close"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+    <ContentDialog.Resources>
+        <x:Double x:Key="ContentDialogMaxWidth">780</x:Double>
+        <helpers:EnumToIntConverter x:Key="EnumToIntConverter" />
+        <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+        <Style
+            x:Key="SettingsSectionHeaderTextBlockStyle"
+            BasedOn="{StaticResource BodyStrongTextBlockStyle}"
+            TargetType="TextBlock">
+            <Style.Setters>
+                <Setter Property="Margin" Value="1,16,0,6" />
+            </Style.Setters>
+        </Style>
+    </ContentDialog.Resources>
+
+    <i:Interaction.Behaviors>
+        <i:EventTriggerBehavior EventName="Loaded">
+            <i:InvokeCommandAction Command="{x:Bind ViewModel.LoadedCommand}" />
+        </i:EventTriggerBehavior>
+    </i:Interaction.Behaviors>
+
+    <Grid
+        Width="680"
+        Height="540"
+        RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  顶部三分类 Tab 导航栏：无背景色，使用 Segmented PivotSegmentedStyle（图标与文字左右排布）  -->
+        <controls:Segmented
+            x:Name="DialogTabBar"
+            Grid.Row="0"
+            HorizontalAlignment="Left"
+            SelectedIndex="0"
+            Style="{StaticResource PivotSegmentedStyle}">
+            <controls:SegmentedItem>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="14" Glyph="&#xE774;" />
+                    <TextBlock x:Uid="Settings_Tab_Sources" VerticalAlignment="Center" />
+                </StackPanel>
+            </controls:SegmentedItem>
+            <controls:SegmentedItem>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="14" Glyph="&#xE713;" />
+                    <TextBlock x:Uid="Settings_Tab_General" VerticalAlignment="Center" />
+                </StackPanel>
+            </controls:SegmentedItem>
+            <controls:SegmentedItem>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="14" Glyph="&#xE946;" />
+                    <TextBlock x:Uid="Settings_Tab_About" VerticalAlignment="Center" />
+                </StackPanel>
+            </controls:SegmentedItem>
+        </controls:Segmented>
+
+        <!--  SwitchPresenter 切换三个 Tab 内容  -->
+        <controls:SwitchPresenter
+            Grid.Row="1"
+            TargetType="x:Int32"
+            Value="{x:Bind DialogTabBar.SelectedIndex, Mode=OneWay}">
+
+            <!--  ==================================================================  -->
+            <!--  Tab 1：订阅源管理  -->
+            <!--  ==================================================================  -->
+            <controls:Case Value="0">
+                <ScrollViewer Padding="0,0,10,0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="14">
+                        <!--  导入远程 M3U 订阅源卡片  -->
+                        <Border
+                            Padding="16"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <StackPanel Spacing="12">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon
+                                            FontSize="15"
+                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                            Glyph="&#xE71B;" />
+                                        <TextBlock
+                                            x:Uid="Settings_ImportRemoteHeader"
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            FontWeight="SemiBold" />
+                                    </StackPanel>
+
+                                    <StackPanel
+                                        HorizontalAlignment="Right"
+                                        Orientation="Horizontal"
+                                        Spacing="8">
+                                        <Button Click="OnImportLocalM3uClick" IsEnabled="{x:Bind ViewModel.CanOperateSources, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon FontSize="13" Glyph="&#xE8E5;" />
+                                                <TextBlock x:Uid="Settings_ImportLocalButton" />
+                                            </StackPanel>
+                                        </Button>
+
+                                        <Button Command="{x:Bind ViewModel.SyncAllSourcesCommand}" IsEnabled="{x:Bind ViewModel.CanOperateSources, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon FontSize="13" Glyph="&#xE895;" />
+                                                <TextBlock x:Uid="Settings_SyncAllButton" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox
+                                        x:Uid="Settings_SourceNameBox"
+                                        Grid.Column="0"
+                                        Text="{x:Bind ViewModel.NewSourceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                    <TextBox
+                                        x:Uid="Settings_SourceUrlBox"
+                                        Grid.Column="1"
+                                        Text="{x:Bind ViewModel.NewSourceUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                                    <Button
+                                        Grid.Column="2"
+                                        Command="{x:Bind ViewModel.ImportRemoteSourceCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanOperateSources, Mode=OneWay}"
+                                        Style="{StaticResource AccentButtonStyle}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <ProgressRing
+                                                Width="14"
+                                                Height="14"
+                                                IsActive="{x:Bind ViewModel.IsSyncingAny, Mode=OneWay}"
+                                                Visibility="{x:Bind local:SettingsDialog.ToVisibility(ViewModel.IsSyncingAny), Mode=OneWay}" />
+                                            <TextBlock x:Uid="Settings_ImportAndSyncButton" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!--  已配置的订阅源列表（使用 SettingsCard 展示每一项）  -->
+                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                            <TextBlock
+                                x:Uid="Settings_ConfiguredSourcesHeader"
+                                Margin="2,2,0,4"
+                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.SubscriptionSources, Mode=OneWay}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="{StaticResource SettingsCardSpacing}" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="models:SubscriptionSourceItem">
+                                        <controls:SettingsCard
+                                            Description="{x:Bind CardDescription, Mode=OneWay}"
+                                            Header="{x:Bind Name, Mode=OneWay}"
+                                            HeaderIcon="{ui:FontIcon Glyph=&#xE774;}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Button
+                                                    x:Uid="Settings_SyncSourceButton"
+                                                    Click="OnSyncSingleSourceClick"
+                                                    IsEnabled="{x:Bind CanSync, Mode=OneWay}"
+                                                    Tag="{x:Bind}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <ProgressRing
+                                                            Width="13"
+                                                            Height="13"
+                                                            IsActive="{x:Bind IsSyncing, Mode=OneWay}"
+                                                            Visibility="{x:Bind local:SettingsDialog.ToVisibility(IsSyncing), Mode=OneWay}" />
+                                                        <FontIcon
+                                                            FontSize="12.5"
+                                                            Glyph="&#xE895;"
+                                                            Visibility="{x:Bind local:SettingsDialog.ToVisibility(CanSync), Mode=OneWay}" />
+                                                        <TextBlock x:Uid="Settings_SyncButton" FontSize="12" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    x:Uid="Settings_DeleteSourceButton"
+                                                    Width="34"
+                                                    Height="32"
+                                                    Padding="0"
+                                                    Click="OnDeleteSourceClick"
+                                                    Tag="{x:Bind}">
+                                                    <FontIcon FontSize="12.5" Glyph="&#xE74D;" />
+                                                </Button>
+                                            </StackPanel>
+                                        </controls:SettingsCard>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </controls:Case>
+
+            <!--  ==================================================================  -->
+            <!--  Tab 2：设置  -->
+            <!--  ==================================================================  -->
+            <controls:Case Value="1">
+                <ScrollViewer Padding="0,0,10,0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel
+                        x:Name="SettingsCards"
+                        Padding="0,0,0,8"
+                        HorizontalAlignment="Stretch"
+                        Spacing="{StaticResource SettingsCardSpacing}">
+                        <win:StackPanel.ChildrenTransitions>
+                            <win:EntranceThemeTransition FromVerticalOffset="16" />
+                            <win:RepositionThemeTransition IsStaggeringEnabled="False" />
+                        </win:StackPanel.ChildrenTransitions>
+
+                        <!--  分组 1：常规设置（合并个性化与高级选项）  -->
+                        <TextBlock
+                            x:Uid="Settings_GeneralSection"
+                            Margin="1,2,0,6"
+                            Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                        <controls:SettingsCard x:Uid="Settings_ThemeCard" HeaderIcon="{ui:FontIcon Glyph=&#xE790;}">
+                            <ComboBox SelectedIndex="{x:Bind ViewModel.ElementTheme, Mode=TwoWay, Converter={StaticResource EnumToIntConverter}}" SelectionChangedTrigger="Committed">
+                                <ComboBoxItem x:Uid="Settings_Theme_Default">
+                                    <ComboBoxItem.DataContext>
+                                        <xaml:ElementTheme>Default</xaml:ElementTheme>
+                                    </ComboBoxItem.DataContext>
+                                </ComboBoxItem>
+                                <ComboBoxItem x:Uid="Settings_Theme_Light">
+                                    <ComboBoxItem.DataContext>
+                                        <xaml:ElementTheme>Light</xaml:ElementTheme>
+                                    </ComboBoxItem.DataContext>
+                                </ComboBoxItem>
+                                <ComboBoxItem x:Uid="Settings_Theme_Dark">
+                                    <ComboBoxItem.DataContext>
+                                        <xaml:ElementTheme>Dark</xaml:ElementTheme>
+                                    </ComboBoxItem.DataContext>
+                                </ComboBoxItem>
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard x:Uid="Settings_LanguageCard" HeaderIcon="{ui:FontIcon Glyph=&#xF2B7;}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    Command="{x:Bind ViewModel.RestartAppCommand}"
+                                    Style="{ThemeResource AccentButtonStyle}"
+                                    Visibility="{x:Bind local:SettingsDialog.ToVisibility(ViewModel.RequiresAppRestart), Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon FontSize="12.5" Glyph="&#xE72C;" />
+                                        <TextBlock x:Uid="Settings_LanguageChanged_RestartButton" />
+                                    </StackPanel>
+                                </Button>
+
+                                <ComboBox
+                                    DisplayMemberPath="DisplayName"
+                                    ItemsSource="{x:Bind ViewModel.SupportedLanguages, Mode=OneWay}"
+                                    SelectedItem="{x:Bind ViewModel.ElementLanguage, Mode=TwoWay}"
+                                    SelectionChangedTrigger="Committed" />
+                            </StackPanel>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard
+                            x:Uid="Settings_StartupCard"
+                            Description="{x:Bind ViewModel.StartupDescription, Mode=OneWay}"
+                            HeaderIcon="{ui:FontIcon Glyph=&#xE7E8;}">
+                            <ToggleSwitch IsEnabled="{x:Bind ViewModel.IsStartupConfigurable, Mode=OneWay}" IsOn="{x:Bind ViewModel.StartupEnabled, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <!--  分组 2：LibVLC 解码与画质增强  -->
+                        <TextBlock x:Uid="Settings_DecodeSection" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                        <controls:SettingsCard x:Uid="Settings_HwDecodeCard" HeaderIcon="{ui:FontIcon Glyph=&#xE950;}">
+                            <ToggleSwitch IsOn="{x:Bind ViewModel.EnableHardwareDecoding, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard x:Uid="Settings_DeinterlaceCard" HeaderIcon="{ui:FontIcon Glyph=&#xE7F4;}">
+                            <ComboBox
+                                MinWidth="200"
+                                SelectedIndex="{x:Bind ViewModel.DeinterlaceModeIndex, Mode=TwoWay}"
+                                SelectionChangedTrigger="Committed">
+                                <ComboBoxItem x:Uid="Settings_Deinterlace_Off" />
+                                <ComboBoxItem x:Uid="Settings_Deinterlace_Auto" />
+                                <ComboBoxItem x:Uid="Settings_Deinterlace_Yadif2x" />
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsExpander
+                            x:Uid="Settings_SharpenExpander"
+                            HeaderIcon="{ui:FontIcon Glyph=&#xE793;}"
+                            IsExpanded="{x:Bind ViewModel.EnableSharpen, Mode=OneWay}">
+                            <ToggleSwitch IsOn="{x:Bind ViewModel.EnableSharpen, Mode=TwoWay}" />
+                            <controls:SettingsExpander.Items>
+                                <controls:SettingsCard x:Uid="Settings_SharpenStrengthCard">
+                                    <StackPanel
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="12">
+                                        <Slider
+                                            Width="180"
+                                            VerticalAlignment="Center"
+                                            IsEnabled="{x:Bind ViewModel.EnableSharpen, Mode=OneWay}"
+                                            Maximum="0.30"
+                                            Minimum="0.05"
+                                            StepFrequency="0.01"
+                                            Value="{x:Bind ViewModel.SharpenStrength, Mode=TwoWay}" />
+                                        <TextBlock
+                                            Width="38"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Cascadia Mono, Consolas"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Text="{x:Bind ViewModel.SharpenStrengthText, Mode=OneWay}"
+                                            TextAlignment="Right" />
+                                    </StackPanel>
+                                </controls:SettingsCard>
+                            </controls:SettingsExpander.Items>
+                        </controls:SettingsExpander>
+
+                        <!--  分组 3：网络与切台策略  -->
+                        <TextBlock x:Uid="Settings_NetworkSection" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                        <controls:SettingsCard x:Uid="Settings_BufferCard" HeaderIcon="{ui:FontIcon Glyph=&#xE968;}">
+                            <ComboBox
+                                MinWidth="200"
+                                SelectedIndex="{x:Bind ViewModel.BufferPresetIndex, Mode=TwoWay}"
+                                SelectionChangedTrigger="Committed">
+                                <ComboBoxItem x:Uid="Settings_Buffer_Fast" />
+                                <ComboBoxItem x:Uid="Settings_Buffer_Balanced" />
+                                <ComboBoxItem x:Uid="Settings_Buffer_AntiJitter" />
+                            </ComboBox>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard x:Uid="Settings_HttpReconnectCard" HeaderIcon="{ui:FontIcon Glyph=&#xE72C;}">
+                            <ToggleSwitch IsOn="{x:Bind ViewModel.EnableHttpReconnect, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard x:Uid="Settings_UserAgentCard" HeaderIcon="{ui:FontIcon Glyph=&#xE774;}">
+                            <TextBox
+                                Width="230"
+                                PlaceholderText="Lavf/58.76.100"
+                                Text="{x:Bind ViewModel.CustomUserAgent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                        </controls:SettingsCard>
+
+                        <!--  分组 4：音频处理  -->
+                        <TextBlock x:Uid="Settings_AudioSection" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                        <controls:SettingsCard x:Uid="Settings_VolumeNormCard" HeaderIcon="{ui:FontIcon Glyph=&#xE995;}">
+                            <ToggleSwitch IsOn="{x:Bind ViewModel.EnableVolumeNormalization, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <!--  底部操作区  -->
+                        <StackPanel
+                            Margin="0,12,0,4"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button Command="{x:Bind ViewModel.ResetPlaybackOptionsCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon FontSize="13" Glyph="&#xE777;" />
+                                    <TextBlock x:Uid="Settings_ResetDefaultsButton" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                x:Uid="Settings_ReloadEngineButtonContainer"
+                                Command="{x:Bind ViewModel.ReloadEngineCommand}"
+                                IsEnabled="{x:Bind ViewModel.CanReloadEngine, Mode=OneWay}"
+                                Style="{ThemeResource AccentButtonStyle}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <ProgressRing
+                                        Width="13"
+                                        Height="13"
+                                        IsActive="{x:Bind ViewModel.IsReloadingEngine, Mode=OneWay}"
+                                        Visibility="{x:Bind local:SettingsDialog.ToVisibility(ViewModel.IsReloadingEngine), Mode=OneWay}" />
+                                    <FontIcon
+                                        FontSize="13"
+                                        Glyph="&#xE72C;"
+                                        Visibility="{x:Bind local:SettingsDialog.ToVisibility(ViewModel.CanReloadEngine), Mode=OneWay}" />
+                                    <TextBlock x:Uid="Settings_ReloadEngineButton" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </controls:Case>
+
+            <!--  ==================================================================  -->
+            <!--  Tab 3：关于  -->
+            <!--  ==================================================================  -->
+            <controls:Case Value="2">
+                <ScrollViewer Padding="0,0,10,0" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <!--  品牌头卡  -->
+                        <Border
+                            Padding="18,16"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Image
+                                    Grid.Column="0"
+                                    Width="44"
+                                    Height="44"
+                                    Source="ms-appx:///Assets/WindowIcon.ico" />
+
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="3">
+                                    <TextBlock
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        Text="Lumio" />
+                                    <TextBlock
+                                        x:Uid="AppSlogan"
+                                        FontSize="12.5"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Cascadia Mono, Consolas"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    IsTextSelectionEnabled="True"
+                                    Text="{x:Bind ViewModel.VersionDescription, Mode=OneWay}" />
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                            <controls:SettingsCard
+                                x:Uid="Settings_CloneRepository"
+                                ActionIcon="{ui:FontIcon Glyph=&#xE8C8;}"
+                                Command="{x:Bind ViewModel.CloneRepoCommand}"
+                                CommandParameter="{x:Bind gitCloneTextBlock.Text, Mode=OneWay}"
+                                IsClickEnabled="True">
+                                <TextBlock
+                                    x:Name="gitCloneTextBlock"
+                                    FontFamily="Consolas"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    IsTextSelectionEnabled="True"
+                                    Text="git clone https://github.com/hippieZhou/Lumio.git" />
+                            </controls:SettingsCard>
+
+                            <controls:SettingsCard
+                                x:Uid="Settings_BugRequest"
+                                ActionIcon="{ui:FontIcon Glyph=&#xE8A7;}"
+                                Command="{x:Bind ViewModel.BugRequestCommand}"
+                                CommandParameter="https://github.com/hippieZhou/Lumio/issues/new/choose"
+                                IsClickEnabled="True" />
+
+                            <controls:SettingsCard
+                                x:Uid="Settings_LogsCard"
+                                ActionIcon="{ui:FontIcon Glyph=&#xE8A7;}"
+                                Command="{x:Bind ViewModel.OpenlogsCommand}"
+                                Description="{x:Bind local:SettingsDialog.FormatTotalLogSize(ViewModel.LoggerPath), Mode=OneWay}"
+                                IsClickEnabled="True" />
+
+                            <controls:SettingsCard
+                                x:Uid="Settings_Dependencies"
+                                HorizontalContentAlignment="Left"
+                                ContentAlignment="Vertical">
+                                <StackPanel Spacing="8">
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        IsTextSelectionEnabled="True"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.WinAppSdkRuntimeDetails, Mode=OneWay}"
+                                        TextWrapping="Wrap" />
+                                    <controls:UniformGrid
+                                        x:Name="DependenciesGrid"
+                                        ColumnSpacing="8"
+                                        Columns="3"
+                                        RowSpacing="4">
+                                        <controls:UniformGrid.Resources>
+                                            <Style BasedOn="{StaticResource DefaultHyperlinkButtonStyle}" TargetType="HyperlinkButton">
+                                                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                <Setter Property="Padding" Value="0,4,8,4" />
+                                            </Style>
+                                        </controls:UniformGrid.Resources>
+                                        <HyperlinkButton Content="Windows App SDK" NavigateUri="https://github.com/microsoft/WindowsAppSDK" />
+                                        <HyperlinkButton Content="Windows Community Toolkit" NavigateUri="https://github.com/CommunityToolkit/Windows" />
+                                        <HyperlinkButton Content="Community Toolkit Labs" NavigateUri="https://github.com/CommunityToolkit/Labs-Windows" />
+                                        <HyperlinkButton Content="CommunityToolkit.Mvvm" NavigateUri="https://github.com/CommunityToolkit/dotnet" />
+                                        <HyperlinkButton Content="LibVLCSharp" NavigateUri="https://code.videolan.org/videolan/LibVLCSharp" />
+                                        <HyperlinkButton Content="VideoLAN LibVLC" NavigateUri="https://www.videolan.org/vlc/libvlc.html" />
+                                        <HyperlinkButton Content="EF Core" NavigateUri="https://github.com/dotnet/efcore" />
+                                        <HyperlinkButton Content=".NET Extensions" NavigateUri="https://github.com/dotnet/runtime" />
+                                        <HyperlinkButton Content="XamlBehaviors" NavigateUri="https://github.com/microsoft/XamlBehaviors" />
+                                        <HyperlinkButton Content="CsWin32" NavigateUri="https://github.com/microsoft/CsWin32" />
+                                        <HyperlinkButton Content="Serilog" NavigateUri="https://github.com/serilog/serilog" />
+                                        <HyperlinkButton Content="WinUIEx" NavigateUri="https://github.com/dotMorten/WinUIEx" />
+                                    </controls:UniformGrid>
+                                </StackPanel>
+                            </controls:SettingsCard>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </controls:Case>
+        </controls:SwitchPresenter>
+    </Grid>
+</ContentDialog>

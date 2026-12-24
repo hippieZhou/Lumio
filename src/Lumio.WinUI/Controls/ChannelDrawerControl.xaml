@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="Lumio.WinUI.Controls.ChannelDrawerControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:labs="using:CommunityToolkit.Labs.WinUI"
+    xmlns:local="using:Lumio.WinUI.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:CommunityToolkit.WinUI.Media"
+    xmlns:models="using:Lumio.WinUI.Models"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style x:Key="CategoryChipButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Background" Value="{ThemeResource TheaterChipBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource TheaterChipBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{ThemeResource TheaterTextSecondaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border
+                            x:Name="ChipBorder"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                            <ContentPresenter
+                                x:Name="ChipContent"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}"
+                                Foreground="{TemplateBinding Foreground}" />
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="ChipBorder.Background" Value="{ThemeResource TheaterChipSelectedBackgroundBrush}" />
+                                            <Setter Target="ChipContent.Foreground" Value="{ThemeResource TheaterTextPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="ChipBorder.Background" Value="{ThemeResource TheaterChipSelectedBackgroundBrush}" />
+                                            <Setter Target="ChipContent.Foreground" Value="{ThemeResource TheaterTextPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Checked">
+                                        <VisualState.Setters>
+                                            <Setter Target="ChipBorder.Background" Value="{ThemeResource TheaterChipSelectedBackgroundBrush}" />
+                                            <Setter Target="ChipBorder.BorderBrush" Value="{ThemeResource TheaterActiveItemBorderBrush}" />
+                                            <Setter Target="ChipContent.Foreground" Value="{ThemeResource TheaterTextPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedPointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="ChipBorder.Background" Value="{ThemeResource TheaterChipSelectedBackgroundBrush}" />
+                                            <Setter Target="ChipBorder.BorderBrush" Value="{ThemeResource TheaterActiveItemBorderBrush}" />
+                                            <Setter Target="ChipContent.Foreground" Value="{ThemeResource TheaterTextPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="CheckedPressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="ChipBorder.Background" Value="{ThemeResource TheaterChipSelectedBackgroundBrush}" />
+                                            <Setter Target="ChipContent.Foreground" Value="{ThemeResource TheaterTextPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border
+        Width="320"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Stretch"
+        BorderBrush="{ThemeResource GlassSpecularRimBrush}"
+        BorderThickness="1"
+        CornerRadius="14"
+        Translation="0,0,28">
+        <Border.Background>
+            <media:BackdropBlurBrush Amount="20" />
+        </Border.Background>
+        <Border.Shadow>
+            <ThemeShadow />
+        </Border.Shadow>
+
+        <Grid Background="{ThemeResource TheaterDrawerBlurTintBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  顶部：品牌 Logo "L Lumio 映流" + 测速刷新按钮 + 搜索框  -->
+            <StackPanel
+                Grid.Row="0"
+                Padding="14,14,14,10"
+                Spacing="12">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border
+                            Width="36"
+                            Height="36"
+                            CornerRadius="10">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0" Color="#38BDF8" />
+                                    <GradientStop Offset="0.55" Color="#6366F1" />
+                                    <GradientStop Offset="1" Color="#8B5CF6" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Text="L" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="0">
+                            <TextBlock
+                                FontSize="17.5"
+                                FontWeight="Bold"
+                                Foreground="{ThemeResource TheaterTextPrimaryBrush}"
+                                Text="Lumio" />
+                            <TextBlock
+                                x:Uid="AppBrandSubtitle"
+                                Margin="0,-2,0,0"
+                                FontSize="11"
+                                Foreground="{ThemeResource TheaterTextSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button
+                        x:Uid="Drawer_RefreshLatencyButton"
+                        Width="28"
+                        Height="28"
+                        Padding="0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Command="{x:Bind ViewModel.RefreshLatencyCommand, Mode=OneWay}"
+                        CornerRadius="8"
+                        IsEnabled="{x:Bind ViewModel.CanRefreshLatency, Mode=OneWay}">
+                        <Grid>
+                            <ProgressRing
+                                Width="14"
+                                Height="14"
+                                IsActive="{x:Bind ViewModel.IsProbingLatency, Mode=OneWay}" />
+                            <FontIcon
+                                FontSize="12.5"
+                                Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                                Glyph="&#xE72C;"
+                                Visibility="{x:Bind local:ChannelDrawerControl.ToInverseVisibility(ViewModel.IsProbingLatency), Mode=OneWay}" />
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <AutoSuggestBox
+                    x:Name="ChannelSearchBox"
+                    x:Uid="Drawer_SearchBox"
+                    CornerRadius="8"
+                    GotFocus="OnSearchBoxGotFocus"
+                    LostFocus="OnSearchBoxLostFocus"
+                    QueryIcon="Find"
+                    Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <!--  动态分类药丸标签栏 (Pill Chips，支持全部/最近/真实 M3U 分组/4K HDR/收藏)  -->
+            <ScrollViewer
+                Grid.Row="1"
+                Padding="14,0,14,10"
+                HorizontalScrollBarVisibility="Hidden"
+                HorizontalScrollMode="Enabled"
+                VerticalScrollBarVisibility="Disabled"
+                VerticalScrollMode="Disabled">
+                <ItemsRepeater x:Name="CategoryChipRepeater" ItemsSource="{x:Bind ViewModel.CategoryChips, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Horizontal" Spacing="6" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="models:CategoryChipItem">
+                            <ToggleButton
+                                Click="OnCategoryChipClick"
+                                Content="{x:Bind Label}"
+                                IsChecked="{x:Bind IsSelected, Mode=OneWay}"
+                                Style="{StaticResource CategoryChipButtonStyle}"
+                                Tag="{x:Bind Key}" />
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </ScrollViewer>
+
+            <!--  虚拟化频道列表 / 加载骨架屏 / 空状态引导（SwitchPresenter 三态切换）  -->
+            <controls:SwitchPresenter
+                Grid.Row="2"
+                TargetType="x:String"
+                Value="{x:Bind ViewModel.ChannelListState, Mode=OneWay}">
+                <controls:Case Value="Loading">
+                    <StackPanel
+                        Padding="10,0,10,8"
+                        IsHitTestVisible="False"
+                        Spacing="6">
+                        <Border
+                            Height="78"
+                            Padding="10"
+                            Background="{ThemeResource TheaterChipBackgroundBrush}"
+                            BorderBrush="{ThemeResource TheaterChipBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <labs:Shimmer
+                                    Grid.Column="0"
+                                    Width="42"
+                                    Height="42"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="8"
+                                    IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="8">
+                                    <labs:Shimmer
+                                        Width="140"
+                                        Height="12"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Width="190"
+                                        Height="10"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Height="4"
+                                        HorizontalAlignment="Stretch"
+                                        CornerRadius="2"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Height="78"
+                            Padding="10"
+                            Background="{ThemeResource TheaterChipBackgroundBrush}"
+                            BorderBrush="{ThemeResource TheaterChipBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Opacity="0.88">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <labs:Shimmer
+                                    Grid.Column="0"
+                                    Width="42"
+                                    Height="42"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="8"
+                                    IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="8">
+                                    <labs:Shimmer
+                                        Width="120"
+                                        Height="12"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Width="170"
+                                        Height="10"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Height="4"
+                                        HorizontalAlignment="Stretch"
+                                        CornerRadius="2"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Height="78"
+                            Padding="10"
+                            Background="{ThemeResource TheaterChipBackgroundBrush}"
+                            BorderBrush="{ThemeResource TheaterChipBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Opacity="0.72">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <labs:Shimmer
+                                    Grid.Column="0"
+                                    Width="42"
+                                    Height="42"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="8"
+                                    IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="8">
+                                    <labs:Shimmer
+                                        Width="156"
+                                        Height="12"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Width="182"
+                                        Height="10"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Height="4"
+                                        HorizontalAlignment="Stretch"
+                                        CornerRadius="2"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Height="78"
+                            Padding="10"
+                            Background="{ThemeResource TheaterChipBackgroundBrush}"
+                            BorderBrush="{ThemeResource TheaterChipBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Opacity="0.54">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <labs:Shimmer
+                                    Grid.Column="0"
+                                    Width="42"
+                                    Height="42"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="8"
+                                    IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="8">
+                                    <labs:Shimmer
+                                        Width="132"
+                                        Height="12"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Width="160"
+                                        Height="10"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="4"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                    <labs:Shimmer
+                                        Height="4"
+                                        HorizontalAlignment="Stretch"
+                                        CornerRadius="2"
+                                        IsActive="{x:Bind ViewModel.IsLoadingChannels, Mode=OneWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </controls:Case>
+
+                <controls:Case Value="Ready">
+                    <ListView
+                        x:Name="ChannelListView"
+                        Padding="10,0,10,8"
+                        IsItemClickEnabled="True"
+                        ItemClick="OnChannelItemClick"
+                        ItemsSource="{x:Bind ViewModel.FilteredChannels, Mode=OneWay}"
+                        Loaded="OnChannelListViewLoaded"
+                        SelectionMode="None"
+                        ShowsScrollingPlaceholders="False">
+                        <ListView.ItemContainerStyle>
+                            <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Margin" Value="0,0,0,6" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="MinHeight" Value="78" />
+                                <Setter Property="CornerRadius" Value="10" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ChannelItemViewModel">
+                                <Grid Height="78" CornerRadius="10">
+                                    <!--  当前播放项主题自适应高亮底板  -->
+                                    <Border
+                                        Background="{ThemeResource TheaterActiveItemBackgroundBrush}"
+                                        BorderBrush="{ThemeResource TheaterActiveItemBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Visibility="{x:Bind ActiveIndicatorVisibility, Mode=OneWay}" />
+
+                                    <Grid Padding="8,8,10,8" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--  当前播放项左侧 3px 主题色高亮条  -->
+                                        <Border
+                                            Grid.Column="0"
+                                            Width="3"
+                                            Height="42"
+                                            VerticalAlignment="Center"
+                                            Background="{ThemeResource BrandAccentBrush}"
+                                            CornerRadius="2"
+                                            Visibility="{x:Bind ActiveIndicatorVisibility, Mode=OneWay}" />
+
+                                        <!--  42x42 圆角台标容器（Phase 0 显示底块/缩写，Phase 2 延迟加载等比完整台标图）  -->
+                                        <Border
+                                            Grid.Column="1"
+                                            Width="42"
+                                            Height="42"
+                                            VerticalAlignment="Center"
+                                            Background="{x:Bind BadgeBrush}"
+                                            CornerRadius="8">
+                                            <Grid>
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="White"
+                                                    Text="{x:Bind ShortCode}"
+                                                    Visibility="{x:Bind ShortCodeVisibility}" />
+                                                <Image
+                                                    x:Phase="2"
+                                                    Margin="4"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    ImageFailed="OnChannelLogoImageFailed"
+                                                    Source="{x:Bind LogoImage}"
+                                                    Stretch="Uniform"
+                                                    Visibility="{x:Bind LogoImageVisibility}" />
+                                            </Grid>
+                                        </Border>
+
+                                        <!--  右侧三行信息：Phase 0 标题 / Phase 1 延迟、收藏、EPG、进度条  -->
+                                        <Grid
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            RowSpacing="2">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <!--  行 1：频道标题 + 同色延迟点/数值 + 收藏星标  -->
+                                            <Grid Grid.Row="0" ColumnSpacing="6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock
+                                                    Grid.Column="0"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="13.5"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{ThemeResource TheaterTextPrimaryBrush}"
+                                                    Text="{x:Bind Name}"
+                                                    TextTrimming="CharacterEllipsis" />
+
+                                                <StackPanel
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal"
+                                                    Spacing="4">
+                                                    <Ellipse
+                                                        Width="6"
+                                                        Height="6"
+                                                        VerticalAlignment="Center"
+                                                        x:Phase="1"
+                                                        Fill="{x:Bind LatencyDotBrush, Mode=OneWay}" />
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        x:Phase="1"
+                                                        FontFamily="Cascadia Mono, Consolas"
+                                                        FontSize="11"
+                                                        Foreground="{x:Bind LatencyDotBrush, Mode=OneWay}"
+                                                        Text="{x:Bind LatencyText, Mode=OneWay}" />
+                                                    <Button
+                                                        Width="22"
+                                                        Height="22"
+                                                        Margin="2,0,0,0"
+                                                        Padding="0"
+                                                        x:Phase="1"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        Click="OnFavoriteButtonClick"
+                                                        CornerRadius="11"
+                                                        Tag="{x:Bind}"
+                                                        Tapped="OnFavoriteButtonTapped"
+                                                        ToolTipService.ToolTip="{x:Bind FavoriteToolTip, Mode=OneWay}">
+                                                        <FontIcon
+                                                            x:Phase="1"
+                                                            FontSize="11.5"
+                                                            Foreground="{x:Bind FavoriteBrush, Mode=OneWay}"
+                                                            Glyph="{x:Bind FavoriteGlyph, Mode=OneWay}" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!--  行 2：EPG 当前节目  -->
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                x:Phase="1"
+                                                FontSize="11.5"
+                                                Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                                                MaxLines="1"
+                                                Text="{x:Bind CurrentProgramTitle, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis" />
+
+                                            <!--  行 3：圆角进度条 + 百分比 / 金色 4K HDR 徽章  -->
+                                            <Grid
+                                                Grid.Row="2"
+                                                Margin="0,2,0,0"
+                                                ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <ProgressBar
+                                                    Grid.Column="0"
+                                                    Height="4"
+                                                    MinHeight="4"
+                                                    VerticalAlignment="Center"
+                                                    x:Phase="1"
+                                                    CornerRadius="2"
+                                                    Foreground="{ThemeResource BrandAccentBrush}"
+                                                    Maximum="100"
+                                                    Minimum="0"
+                                                    Value="{x:Bind ProgressPercent, Mode=OneWay}" />
+
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Padding="5,1"
+                                                    VerticalAlignment="Center"
+                                                    x:Phase="1"
+                                                    Background="{ThemeResource TheaterUhdBadgeBackgroundBrush}"
+                                                    BorderBrush="{ThemeResource TheaterUhdBadgeBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Visibility="{x:Bind UhdBadgeVisibility}">
+                                                    <TextBlock
+                                                        FontSize="9.5"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{ThemeResource TheaterUhdBadgeForegroundBrush}"
+                                                        Text="4K HDR" />
+                                                </Border>
+
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    x:Phase="1"
+                                                    FontFamily="Cascadia Mono, Consolas"
+                                                    FontSize="10.5"
+                                                    Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                                                    Text="{x:Bind ProgressPercentText, Mode=OneWay}"
+                                                    Visibility="{x:Bind ProgressPercentVisibility}" />
+                                            </Grid>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </controls:Case>
+
+                <controls:Case Value="Empty">
+                    <StackPanel
+                        Padding="28,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                        <Border
+                            Width="52"
+                            Height="52"
+                            HorizontalAlignment="Center"
+                            Background="{ThemeResource TheaterPillButtonBackgroundBrush}"
+                            BorderBrush="{ThemeResource SurfaceSubtleBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="26">
+                            <FontIcon
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="22"
+                                Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                                Glyph="&#xE774;" />
+                        </Border>
+
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TheaterTextPrimaryBrush}"
+                            Text="{x:Bind ViewModel.EmptyStateTitle, Mode=OneWay}" />
+
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                            Text="{x:Bind ViewModel.EmptyStateDescription, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap" />
+
+                        <Button
+                            Margin="0,4,0,0"
+                            Padding="16,6"
+                            HorizontalAlignment="Center"
+                            Command="{x:Bind ViewModel.OpenSettingsCommand, Mode=OneWay}"
+                            CornerRadius="8"
+                            Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon FontSize="13" Glyph="&#xE713;" />
+                                <TextBlock x:Uid="Drawer_EmptyActionButton" FontSize="12.5" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </controls:Case>
+            </controls:SwitchPresenter>
+
+            <!--  底部：极细分割线 + 当前激活订阅源下拉选择 ComboBox + 频道数  -->
+            <Grid Grid.Row="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{ThemeResource SurfaceSubtleBorderBrush}" />
+                <Grid
+                    Grid.Row="1"
+                    Padding="12,10"
+                    ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox
+                        x:Name="SubscriptionSourceComboBox"
+                        x:Uid="Drawer_SourceComboBox"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        CornerRadius="8"
+                        DisplayMemberPath="Name"
+                        DropDownClosed="OnSourceComboBoxDropDownClosed"
+                        DropDownOpened="OnSourceComboBoxDropDownOpened"
+                        IsEnabled="{x:Bind ViewModel.HasSources, Mode=OneWay}"
+                        ItemsSource="{x:Bind ViewModel.SubscriptionSources, Mode=OneWay}"
+                        SelectedItem="{x:Bind ViewModel.SelectedSubscriptionSource, Mode=TwoWay}" />
+
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        FontFamily="Cascadia Mono, Consolas"
+                        FontSize="11.5"
+                        Foreground="{ThemeResource TheaterTextSecondaryBrush}"
+                        Text="{x:Bind ViewModel.StatusSummaryText, Mode=OneWay}" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

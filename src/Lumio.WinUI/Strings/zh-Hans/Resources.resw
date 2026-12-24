@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- App & Brand -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>Lumio 映流</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>光影流动，桌面上的纯净电视剧场。</value>
+  </data>
+  <data name="AppBrandSubtitle.Text" xml:space="preserve">
+    <value>映流</value>
+  </data>
+  <data name="AppSlogan.Text" xml:space="preserve">
+    <value>光影流动，桌面上的纯净电视剧场。</value>
+  </data>
+
+  <!-- Shell TitleBar -->
+  <data name="Shell_SettingsButton.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Shell_SettingsButtonContainer.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用设置</value>
+  </data>
+  <data name="Shell_PinButton.Text" xml:space="preserve">
+    <value>置顶</value>
+  </data>
+  <data name="Shell_PinToolTip" xml:space="preserve">
+    <value>窗口置顶</value>
+  </data>
+  <data name="Shell_UnpinToolTip" xml:space="preserve">
+    <value>取消窗口置顶</value>
+  </data>
+
+  <!-- Channel Drawer -->
+  <data name="Drawer_RefreshLatencyButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>刷新频道延迟测速</value>
+  </data>
+  <data name="Drawer_SearchBox.PlaceholderText" xml:space="preserve">
+    <value>搜索频道 (Ctrl+F)</value>
+  </data>
+  <data name="Drawer_EmptyActionButton.Text" xml:space="preserve">
+    <value>前往设置导入订阅源</value>
+  </data>
+  <data name="Drawer_SourceComboBox.PlaceholderText" xml:space="preserve">
+    <value>选择订阅源</value>
+  </data>
+  <data name="Drawer_StatusCountFormat" xml:space="preserve">
+    <value>{0} 频道</value>
+  </data>
+  <data name="Drawer_EmptyNoSourcesTitle" xml:space="preserve">
+    <value>暂无订阅源</value>
+  </data>
+  <data name="Drawer_EmptyNoSourcesDescription" xml:space="preserve">
+    <value>请前往设置页面导入远程或本地 M3U 订阅源</value>
+  </data>
+  <data name="Drawer_EmptyNoMatchTitle" xml:space="preserve">
+    <value>未找到匹配频道</value>
+  </data>
+  <data name="Drawer_EmptyNoMatchDescription" xml:space="preserve">
+    <value>尝试切换分类标签、清空搜索词或重新同步当前订阅源</value>
+  </data>
+  <data name="Category_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Category_Recent" xml:space="preserve">
+    <value>最近</value>
+  </data>
+  <data name="Category_Uhd" xml:space="preserve">
+    <value>4K HDR</value>
+  </data>
+  <data name="Category_Favorites" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="Category_Cctv" xml:space="preserve">
+    <value>央视</value>
+  </data>
+  <data name="Category_Satellite" xml:space="preserve">
+    <value>卫视</value>
+  </data>
+  <data name="Category_Sports" xml:space="preserve">
+    <value>体育</value>
+  </data>
+  <data name="Category_Movies" xml:space="preserve">
+    <value>影视</value>
+  </data>
+  <data name="Category_News" xml:space="preserve">
+    <value>新闻</value>
+  </data>
+  <data name="Category_Documentary" xml:space="preserve">
+    <value>纪录片</value>
+  </data>
+  <data name="Category_Kids" xml:space="preserve">
+    <value>少儿</value>
+  </data>
+  <data name="Category_Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="Category_Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Channel_FavoriteToolTip" xml:space="preserve">
+    <value>收藏频道</value>
+  </data>
+  <data name="Channel_UnfavoriteToolTip" xml:space="preserve">
+    <value>取消收藏</value>
+  </data>
+  <data name="Channel_LatencyTimeout" xml:space="preserve">
+    <value>超时</value>
+  </data>
+
+  <!-- Floating Control Capsule -->
+  <data name="Capsule_ToggleDrawerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>展开 / 收起频道列表</value>
+  </data>
+  <data name="Capsule_PreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>上一台</value>
+  </data>
+  <data name="Capsule_NextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>下一台</value>
+  </data>
+  <data name="Capsule_MuteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>静音 / 取消静音</value>
+  </data>
+  <data name="Capsule_LineSwitchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>切换直播源线路</value>
+  </data>
+  <data name="Capsule_FillModeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>切换画面填充比例</value>
+  </data>
+  <data name="Capsule_PlayToolTip" xml:space="preserve">
+    <value>播放 (Space)</value>
+  </data>
+  <data name="Capsule_PauseToolTip" xml:space="preserve">
+    <value>暂停 (Space)</value>
+  </data>
+  <data name="Capsule_PipToolTip" xml:space="preserve">
+    <value>画中画置顶小窗 (CompactOverlay)</value>
+  </data>
+  <data name="Capsule_ExitPipToolTip" xml:space="preserve">
+    <value>退出画中画小窗</value>
+  </data>
+  <data name="Capsule_FullScreenToolTip" xml:space="preserve">
+    <value>全屏沉浸模式</value>
+  </data>
+  <data name="Capsule_ExitFullScreenToolTip" xml:space="preserve">
+    <value>退出全屏 (Esc)</value>
+  </data>
+  <data name="FillMode_UniformToFill" xml:space="preserve">
+    <value>全幅填充</value>
+  </data>
+  <data name="FillMode_Uniform" xml:space="preserve">
+    <value>原始比例</value>
+  </data>
+  <data name="FillMode_Fill" xml:space="preserve">
+    <value>拉伸铺满</value>
+  </data>
+
+  <!-- Player Viewport & Status -->
+  <data name="Player_BufferingDefault" xml:space="preserve">
+    <value>正在连接超高清直播流...</value>
+  </data>
+  <data name="Player_ErrorTitle.Text" xml:space="preserve">
+    <value>频道暂时无法播放</value>
+  </data>
+  <data name="Player_ErrorDefault" xml:space="preserve">
+    <value>无法连接该直播流，请尝试重试或切换频道。</value>
+  </data>
+  <data name="Player_RetryButton.Text" xml:space="preserve">
+    <value>重新连接</value>
+  </data>
+  <data name="Player_SwitchingChannelFormat" xml:space="preserve">
+    <value>正在切换到 {0}...</value>
+  </data>
+  <data name="Player_ReconnectingFormat" xml:space="preserve">
+    <value>正在重新连接 {0}...</value>
+  </data>
+  <data name="Player_SwitchingLineFormat" xml:space="preserve">
+    <value>正在切换至 {0}...</value>
+  </data>
+  <data name="Player_NoLine" xml:space="preserve">
+    <value>暂无线路</value>
+  </data>
+  <data name="Player_DefaultLineName" xml:space="preserve">
+    <value>线路 1</value>
+  </data>
+
+  <!-- Settings Dialog -->
+  <data name="SettingsDialog.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings_Tab_Sources.Text" xml:space="preserve">
+    <value>订阅源管理</value>
+  </data>
+  <data name="Settings_Tab_General.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings_Tab_About.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Settings_ImportRemoteHeader.Text" xml:space="preserve">
+    <value>导入远程订阅源</value>
+  </data>
+  <data name="Settings_ImportLocalButton.Text" xml:space="preserve">
+    <value>导入本地 M3U</value>
+  </data>
+  <data name="Settings_SyncAllButton.Text" xml:space="preserve">
+    <value>全部同步</value>
+  </data>
+  <data name="Settings_SourceNameBox.PlaceholderText" xml:space="preserve">
+    <value>源名称（可选）</value>
+  </data>
+  <data name="Settings_SourceUrlBox.PlaceholderText" xml:space="preserve">
+    <value>输入 M3U / M3U8 订阅链接 (https://...)</value>
+  </data>
+  <data name="Settings_ImportAndSyncButton.Text" xml:space="preserve">
+    <value>导入并同步</value>
+  </data>
+  <data name="Settings_ConfiguredSourcesHeader.Text" xml:space="preserve">
+    <value>已添加的订阅源</value>
+  </data>
+  <data name="Settings_SyncButton.Text" xml:space="preserve">
+    <value>同步</value>
+  </data>
+  <data name="Settings_SyncSourceButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>立即同步此订阅源</value>
+  </data>
+  <data name="Settings_DeleteSourceButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>删除订阅源</value>
+  </data>
+  <data name="Settings_SourceCardLocalDescFormat" xml:space="preserve">
+    <value>本地导入 · {0} 个频道 · 更新于 {1}</value>
+  </data>
+  <data name="Settings_SourceCardRemoteDescFormat" xml:space="preserve">
+    <value>{0} 个频道 · 更新于 {1}</value>
+  </data>
+
+  <!-- Settings Tab 2: General & Playback Enhancement -->
+  <data name="Settings_GeneralSection.Text" xml:space="preserve">
+    <value>常规设置</value>
+  </data>
+  <data name="Settings_ThemeCard.Header" xml:space="preserve">
+    <value>应用主题</value>
+  </data>
+  <data name="Settings_ThemeCard.Description" xml:space="preserve">
+    <value>选择要显示的应用主题</value>
+  </data>
+  <data name="Settings_Theme_Default.Content" xml:space="preserve">
+    <value>跟随系统设置</value>
+  </data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Settings_LanguageCard.Header" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings_LanguageCard.Description" xml:space="preserve">
+    <value>更改应用显示语言（重启应用后生效）</value>
+  </data>
+  <data name="Settings_StartupCard.Header" xml:space="preserve">
+    <value>开机自动启动</value>
+  </data>
+  <data name="Settings_StartupDescription_Default" xml:space="preserve">
+    <value>登录 Windows 时自动启动 Lumio</value>
+  </data>
+  <data name="Settings_StartupDescription_DisabledByUser" xml:space="preserve">
+    <value>已在任务管理器或系统设置中被禁用</value>
+  </data>
+  <data name="Settings_StartupDescription_DisabledByPolicy" xml:space="preserve">
+    <value>已被系统组策略禁用</value>
+  </data>
+  <data name="Settings_DecodeSection.Text" xml:space="preserve">
+    <value>解码与画质增强</value>
+  </data>
+  <data name="Settings_HwDecodeCard.Header" xml:space="preserve">
+    <value>硬件加速解码</value>
+  </data>
+  <data name="Settings_HwDecodeCard.Description" xml:space="preserve">
+    <value>启用 D3D11VA GPU 硬件解码以降低 CPU 占用（变更需重启引擎）</value>
+  </data>
+  <data name="Settings_DeinterlaceCard.Header" xml:space="preserve">
+    <value>去交错模式</value>
+  </data>
+  <data name="Settings_DeinterlaceCard.Description" xml:space="preserve">
+    <value>消除隔行扫描电视信号的横纹锯齿，Yadif2x 可提供 50fps 倍频平滑</value>
+  </data>
+  <data name="Settings_Deinterlace_Off.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings_Deinterlace_Auto.Content" xml:space="preserve">
+    <value>自动检测</value>
+  </data>
+  <data name="Settings_Deinterlace_Yadif2x.Content" xml:space="preserve">
+    <value>强制 50fps 倍频 (Yadif2x)</value>
+  </data>
+  <data name="Settings_SharpenExpander.Header" xml:space="preserve">
+    <value>画质锐化滤镜</value>
+  </data>
+  <data name="Settings_SharpenExpander.Description" xml:space="preserve">
+    <value>适度增强 1080P 及以下直播流清晰度；4K 源将自动跳过以防软滤镜掉帧</value>
+  </data>
+  <data name="Settings_SharpenStrengthCard.Header" xml:space="preserve">
+    <value>锐化强度 (Sigma)</value>
+  </data>
+  <data name="Settings_SharpenStrengthCard.Description" xml:space="preserve">
+    <value>推荐值 0.10 ~ 0.15，过高可能产生边缘噪点</value>
+  </data>
+  <data name="Settings_NetworkSection.Text" xml:space="preserve">
+    <value>网络与切台策略</value>
+  </data>
+  <data name="Settings_BufferCard.Header" xml:space="preserve">
+    <value>直播缓冲策略</value>
+  </data>
+  <data name="Settings_BufferCard.Description" xml:space="preserve">
+    <value>平衡切台响应速度与弱网环境下的播放流畅度</value>
+  </data>
+  <data name="Settings_Buffer_Fast.Content" xml:space="preserve">
+    <value>极速切台 (500ms)</value>
+  </data>
+  <data name="Settings_Buffer_Balanced.Content" xml:space="preserve">
+    <value>均衡默认 (1000ms)</value>
+  </data>
+  <data name="Settings_Buffer_AntiJitter.Content" xml:space="preserve">
+    <value>弱网抗抖 (2000ms)</value>
+  </data>
+  <data name="Settings_HttpReconnectCard.Header" xml:space="preserve">
+    <value>断流自动重连</value>
+  </data>
+  <data name="Settings_HttpReconnectCard.Description" xml:space="preserve">
+    <value>HTTP/HLS 直播流意外断开时由底层引擎自动尝试重连</value>
+  </data>
+  <data name="Settings_UserAgentCard.Header" xml:space="preserve">
+    <value>自定义 User-Agent</value>
+  </data>
+  <data name="Settings_UserAgentCard.Description" xml:space="preserve">
+    <value>自定义请求直播源时的 HTTP User-Agent 标识（变更需重启引擎）</value>
+  </data>
+  <data name="Settings_AudioSection.Text" xml:space="preserve">
+    <value>音频处理</value>
+  </data>
+  <data name="Settings_VolumeNormCard.Header" xml:space="preserve">
+    <value>频道音量均衡</value>
+  </data>
+  <data name="Settings_VolumeNormCard.Description" xml:space="preserve">
+    <value>启用动态范围压缩 (Compressor) 均衡不同频道间的响度落差（变更需重启引擎）</value>
+  </data>
+  <data name="Settings_ResetDefaultsButton.Text" xml:space="preserve">
+    <value>恢复默认推荐配置</value>
+  </data>
+  <data name="Settings_ReloadEngineButton.Text" xml:space="preserve">
+    <value>重启播放引擎</value>
+  </data>
+  <data name="Settings_ReloadEngineButtonContainer.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>安全重建 LibVLC 引擎并恢复当前频道，以应用硬解、音量均衡或自定义 User-Agent 更改</value>
+  </data>
+
+  <!-- Settings Tab 3: About -->
+  <data name="Settings_CloneRepository.Header" xml:space="preserve">
+    <value>克隆此代码仓库</value>
+  </data>
+  <data name="Settings_BugRequest.Header" xml:space="preserve">
+    <value>提交问题或功能建议</value>
+  </data>
+  <data name="Settings_LogsCard.Header" xml:space="preserve">
+    <value>诊断日志</value>
+  </data>
+  <data name="Settings_Logs_TotalSize" xml:space="preserve">
+    <value>日志总大小：{0}</value>
+  </data>
+  <data name="Settings_Dependencies.Header" xml:space="preserve">
+    <value>依赖与参考</value>
+  </data>
+
+  <!-- Common & Notifications -->
+  <data name="Common_Success_Title" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Common_Error_Title" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Settings_StartupDisabled_Title" xml:space="preserve">
+    <value>开机自启已被禁用</value>
+  </data>
+  <data name="Settings_StartupDisabled_UserMessage" xml:space="preserve">
+    <value>您已在任务管理器中禁用了开机自启，请前往系统设置重新开启。</value>
+  </data>
+  <data name="Settings_StartupDisabled_PolicyMessage" xml:space="preserve">
+    <value>此项设置已被系统组策略禁用。</value>
+  </data>
+  <data name="Settings_StartupFailed_Message" xml:space="preserve">
+    <value>更改开机自启设置失败。</value>
+  </data>
+  <data name="Settings_LanguageChanged_Title" xml:space="preserve">
+    <value>语言已更改</value>
+  </data>
+  <data name="Settings_LanguageChanged_Message" xml:space="preserve">
+    <value>重新启动 Lumio 后即可完整应用新语言设置。</value>
+  </data>
+  <data name="Settings_LanguageChanged_Restart" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="Settings_LanguageChanged_RestartButton.Text" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="Settings_EngineReloaded_Title" xml:space="preserve">
+    <value>引擎已重载</value>
+  </data>
+  <data name="Settings_EngineReloaded_Message" xml:space="preserve">
+    <value>新的 LibVLC 引擎级参数已生效。</value>
+  </data>
+  <data name="Settings_EngineReloadFailed_Title" xml:space="preserve">
+    <value>重载失败</value>
+  </data>
+  <data name="Settings_ResetDefaults_Title" xml:space="preserve">
+    <value>已恢复默认配置</value>
+  </data>
+  <data name="Settings_ResetDefaults_Message" xml:space="preserve">
+    <value>播放与画质增强设置已重置为推荐默认值。</value>
+  </data>
+  <data name="Settings_SaveFailed_Title" xml:space="preserve">
+    <value>保存失败</value>
+  </data>
+  <data name="Settings_ImportFailed_Title" xml:space="preserve">
+    <value>导入失败</value>
+  </data>
+  <data name="Settings_ImportSuccess_Title" xml:space="preserve">
+    <value>订阅源已导入</value>
+  </data>
+  <data name="Settings_ImportSuccess_MessageFormat" xml:space="preserve">
+    <value>已导入「{0}」，共 {1} 个频道。</value>
+  </data>
+  <data name="Settings_SyncFailed_Title" xml:space="preserve">
+    <value>同步失败</value>
+  </data>
+  <data name="Settings_SyncSuccess_Title" xml:space="preserve">
+    <value>同步完成</value>
+  </data>
+  <data name="Settings_SyncSuccess_MessageFormat" xml:space="preserve">
+    <value>「{0}」已更新，共 {1} 个频道。</value>
+  </data>
+  <data name="Settings_SyncAllComplete_Title" xml:space="preserve">
+    <value>全部同步完成</value>
+  </data>
+  <data name="Settings_SyncAllComplete_MessageFormat" xml:space="preserve">
+    <value>已同步 {0} 个订阅源，共 {1} 个频道。</value>
+  </data>
+  <data name="Settings_SyncAllNone_Title" xml:space="preserve">
+    <value>无可同步源</value>
+  </data>
+  <data name="Settings_SyncAllNone_Message" xml:space="preserve">
+    <value>当前没有已配置的远程订阅源。</value>
+  </data>
+  <data name="Settings_DeleteSource_Title" xml:space="preserve">
+    <value>已删除订阅源</value>
+  </data>
+  <data name="Settings_DeleteSource_MessageFormat" xml:space="preserve">
+    <value>已移除「{0}」及其关联频道。</value>
+  </data>
+  <data name="Settings_LogsOpenFailed_Message" xml:space="preserve">
+    <value>打开日志目录失败。</value>
+  </data>
+  <data name="Settings_RepositoryCopied_Message" xml:space="preserve">
+    <value>仓库克隆命令已复制到剪贴板。</value>
+  </data>
+  <data name="Settings_RepositoryCopyFailed_Message" xml:space="preserve">
+    <value>复制仓库地址失败。</value>
+  </data>
+  <data name="Settings_BugRequestOpenFailed_Message" xml:space="preserve">
+    <value>打开问题反馈链接失败。</value>
+  </data>
+</root>

@@ -1,0 +1,10 @@
+{
+    "profiles": {
+      "Lumio (Package)": {
+        "commandName": "MsixPackage"
+      },
+      "Lumio (Unpackaged)": {
+        "commandName": "Project"
+      }
+    }
+}

@@ -1,0 +1,49 @@
+name: ✨ 功能建议 / Feature Request
+description: 提出新功能想法、播放增强特性或界面交互细节优化建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎为 **映流 Lumio** 提出新的功能想法或交互建议！
+        我们致力于打造纯净、克制、高性能的桌面沉浸式电视剧场体验，请尽量结合具体使用场景描述你的需求。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 建议所属方向
+      options:
+        - 播放引擎与画质增强（解码 / 滤镜 / 音频 / 切台体验）
+        - 订阅源与 EPG 节目单管理
+        - 频道列表与测速优选
+        - 沉浸剧场界面布局与动效
+        - 快捷键、画中画与系统集成
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 你在什么使用场景下遇到了不便，或希望解决什么问题？
+      placeholder: 例如：订阅源包含大量失效频道时，我希望能够一键筛选或隐藏超时频道……
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的实现效果
+      description: 描述你理想中的交互方式或功能表现
+      placeholder: 例如：在频道抽屉顶部或设置中增加……
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 补充参考（可选）
+      description: 如有参考播放器、设计草图或相关链接，欢迎附在此处
+      placeholder: 在此粘贴参考截图或说明

@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- App & Brand -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>Lumio</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Pure live TV theater on your desktop.</value>
+  </data>
+  <data name="AppBrandSubtitle.Text" xml:space="preserve">
+    <value>IPTV Theater</value>
+  </data>
+  <data name="AppSlogan.Text" xml:space="preserve">
+    <value>Pure live TV theater on your desktop.</value>
+  </data>
+
+  <!-- Shell TitleBar -->
+  <data name="Shell_SettingsButton.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Shell_SettingsButtonContainer.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>App Settings</value>
+  </data>
+  <data name="Shell_PinButton.Text" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Shell_PinToolTip" xml:space="preserve">
+    <value>Keep window on top</value>
+  </data>
+  <data name="Shell_UnpinToolTip" xml:space="preserve">
+    <value>Unpin window</value>
+  </data>
+
+  <!-- Channel Drawer -->
+  <data name="Drawer_RefreshLatencyButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Refresh channel latency</value>
+  </data>
+  <data name="Drawer_SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search channels (Ctrl+F)</value>
+  </data>
+  <data name="Drawer_EmptyActionButton.Text" xml:space="preserve">
+    <value>Open Settings to Import Sources</value>
+  </data>
+  <data name="Drawer_SourceComboBox.PlaceholderText" xml:space="preserve">
+    <value>Select playlist source</value>
+  </data>
+  <data name="Drawer_StatusCountFormat" xml:space="preserve">
+    <value>{0} ch</value>
+  </data>
+  <data name="Drawer_EmptyNoSourcesTitle" xml:space="preserve">
+    <value>No Playlist Sources</value>
+  </data>
+  <data name="Drawer_EmptyNoSourcesDescription" xml:space="preserve">
+    <value>Go to Settings to import a remote URL or local M3U playlist.</value>
+  </data>
+  <data name="Drawer_EmptyNoMatchTitle" xml:space="preserve">
+    <value>No Matching Channels</value>
+  </data>
+  <data name="Drawer_EmptyNoMatchDescription" xml:space="preserve">
+    <value>Try switching categories, clearing your search, or syncing the source.</value>
+  </data>
+  <data name="Category_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Category_Recent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="Category_Uhd" xml:space="preserve">
+    <value>4K HDR</value>
+  </data>
+  <data name="Category_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Category_Cctv" xml:space="preserve">
+    <value>CCTV</value>
+  </data>
+  <data name="Category_Satellite" xml:space="preserve">
+    <value>Satellite</value>
+  </data>
+  <data name="Category_Sports" xml:space="preserve">
+    <value>Sports</value>
+  </data>
+  <data name="Category_Movies" xml:space="preserve">
+    <value>Movies</value>
+  </data>
+  <data name="Category_News" xml:space="preserve">
+    <value>News</value>
+  </data>
+  <data name="Category_Documentary" xml:space="preserve">
+    <value>Documentary</value>
+  </data>
+  <data name="Category_Kids" xml:space="preserve">
+    <value>Kids</value>
+  </data>
+  <data name="Category_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Category_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Channel_FavoriteToolTip" xml:space="preserve">
+    <value>Add to favorites</value>
+  </data>
+  <data name="Channel_UnfavoriteToolTip" xml:space="preserve">
+    <value>Remove from favorites</value>
+  </data>
+  <data name="Channel_LatencyTimeout" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+
+  <!-- Floating Control Capsule -->
+  <data name="Capsule_ToggleDrawerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Toggle channel drawer</value>
+  </data>
+  <data name="Capsule_PreviousButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Previous channel</value>
+  </data>
+  <data name="Capsule_NextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Next channel</value>
+  </data>
+  <data name="Capsule_MuteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mute / Unmute</value>
+  </data>
+  <data name="Capsule_LineSwitchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Switch stream line</value>
+  </data>
+  <data name="Capsule_FillModeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Switch aspect &amp; fill mode</value>
+  </data>
+  <data name="Capsule_PlayToolTip" xml:space="preserve">
+    <value>Play (Space)</value>
+  </data>
+  <data name="Capsule_PauseToolTip" xml:space="preserve">
+    <value>Pause (Space)</value>
+  </data>
+  <data name="Capsule_PipToolTip" xml:space="preserve">
+    <value>Picture-in-Picture (CompactOverlay)</value>
+  </data>
+  <data name="Capsule_ExitPipToolTip" xml:space="preserve">
+    <value>Exit Picture-in-Picture</value>
+  </data>
+  <data name="Capsule_FullScreenToolTip" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="Capsule_ExitFullScreenToolTip" xml:space="preserve">
+    <value>Exit full screen (Esc)</value>
+  </data>
+  <data name="FillMode_UniformToFill" xml:space="preserve">
+    <value>Fill Viewport</value>
+  </data>
+  <data name="FillMode_Uniform" xml:space="preserve">
+    <value>Original Aspect</value>
+  </data>
+  <data name="FillMode_Fill" xml:space="preserve">
+    <value>Stretch to Fill</value>
+  </data>
+
+  <!-- Player Viewport & Status -->
+  <data name="Player_BufferingDefault" xml:space="preserve">
+    <value>Connecting to live stream...</value>
+  </data>
+  <data name="Player_ErrorTitle.Text" xml:space="preserve">
+    <value>Channel Unavailable</value>
+  </data>
+  <data name="Player_ErrorDefault" xml:space="preserve">
+    <value>Unable to connect to this stream. Please retry or switch channels.</value>
+  </data>
+  <data name="Player_RetryButton.Text" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
+  <data name="Player_SwitchingChannelFormat" xml:space="preserve">
+    <value>Switching to {0}...</value>
+  </data>
+  <data name="Player_ReconnectingFormat" xml:space="preserve">
+    <value>Reconnecting to {0}...</value>
+  </data>
+  <data name="Player_SwitchingLineFormat" xml:space="preserve">
+    <value>Switching to {0}...</value>
+  </data>
+  <data name="Player_NoLine" xml:space="preserve">
+    <value>No stream</value>
+  </data>
+  <data name="Player_DefaultLineName" xml:space="preserve">
+    <value>Line 1</value>
+  </data>
+
+  <!-- Settings Dialog -->
+  <data name="SettingsDialog.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Settings_Tab_Sources.Text" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Settings_Tab_General.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Tab_About.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_ImportRemoteHeader.Text" xml:space="preserve">
+    <value>Import Remote Playlist</value>
+  </data>
+  <data name="Settings_ImportLocalButton.Text" xml:space="preserve">
+    <value>Import Local M3U</value>
+  </data>
+  <data name="Settings_SyncAllButton.Text" xml:space="preserve">
+    <value>Sync All</value>
+  </data>
+  <data name="Settings_SourceNameBox.PlaceholderText" xml:space="preserve">
+    <value>Source name (optional)</value>
+  </data>
+  <data name="Settings_SourceUrlBox.PlaceholderText" xml:space="preserve">
+    <value>Enter M3U / M3U8 playlist URL (https://...)</value>
+  </data>
+  <data name="Settings_ImportAndSyncButton.Text" xml:space="preserve">
+    <value>Import &amp; Sync</value>
+  </data>
+  <data name="Settings_ConfiguredSourcesHeader.Text" xml:space="preserve">
+    <value>Configured Sources</value>
+  </data>
+  <data name="Settings_SyncButton.Text" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="Settings_SyncSourceButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sync this source now</value>
+  </data>
+  <data name="Settings_DeleteSourceButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete source</value>
+  </data>
+  <data name="Settings_SourceCardLocalDescFormat" xml:space="preserve">
+    <value>Local M3U · {0} channels · Updated {1}</value>
+  </data>
+  <data name="Settings_SourceCardRemoteDescFormat" xml:space="preserve">
+    <value>{0} channels · Updated {1}</value>
+  </data>
+
+  <!-- Settings Tab 2: General & Playback Enhancement -->
+  <data name="Settings_GeneralSection.Text" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_ThemeCard.Header" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="Settings_ThemeCard.Description" xml:space="preserve">
+    <value>Select which app theme to display</value>
+  </data>
+  <data name="Settings_Theme_Default.Content" xml:space="preserve">
+    <value>Use system setting</value>
+  </data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_LanguageCard.Header" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageCard.Description" xml:space="preserve">
+    <value>Change the display language (requires restart)</value>
+  </data>
+  <data name="Settings_StartupCard.Header" xml:space="preserve">
+    <value>Launch at startup</value>
+  </data>
+  <data name="Settings_StartupDescription_Default" xml:space="preserve">
+    <value>Automatically start Lumio when you sign in to Windows</value>
+  </data>
+  <data name="Settings_StartupDescription_DisabledByUser" xml:space="preserve">
+    <value>Disabled in Task Manager or Windows Settings</value>
+  </data>
+  <data name="Settings_StartupDescription_DisabledByPolicy" xml:space="preserve">
+    <value>Disabled by system group policy</value>
+  </data>
+  <data name="Settings_DecodeSection.Text" xml:space="preserve">
+    <value>Decoding &amp; Video Enhancement</value>
+  </data>
+  <data name="Settings_HwDecodeCard.Header" xml:space="preserve">
+    <value>Hardware-accelerated decoding</value>
+  </data>
+  <data name="Settings_HwDecodeCard.Description" xml:space="preserve">
+    <value>Use D3D11VA GPU decoding to reduce CPU usage (requires engine restart)</value>
+  </data>
+  <data name="Settings_DeinterlaceCard.Header" xml:space="preserve">
+    <value>Deinterlace mode</value>
+  </data>
+  <data name="Settings_DeinterlaceCard.Description" xml:space="preserve">
+    <value>Remove combing artifacts on interlaced TV broadcasts; Yadif2x outputs smooth 50fps</value>
+  </data>
+  <data name="Settings_Deinterlace_Off.Content" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_Deinterlace_Auto.Content" xml:space="preserve">
+    <value>Auto detect</value>
+  </data>
+  <data name="Settings_Deinterlace_Yadif2x.Content" xml:space="preserve">
+    <value>Force 50fps Smooth (Yadif2x)</value>
+  </data>
+  <data name="Settings_SharpenExpander.Header" xml:space="preserve">
+    <value>Video sharpen filter</value>
+  </data>
+  <data name="Settings_SharpenExpander.Description" xml:space="preserve">
+    <value>Subtly enhance clarity for 1080p and lower streams; automatically bypassed for 4K sources</value>
+  </data>
+  <data name="Settings_SharpenStrengthCard.Header" xml:space="preserve">
+    <value>Sharpen strength (Sigma)</value>
+  </data>
+  <data name="Settings_SharpenStrengthCard.Description" xml:space="preserve">
+    <value>Recommended 0.10 ~ 0.15; higher values may introduce edge noise</value>
+  </data>
+  <data name="Settings_NetworkSection.Text" xml:space="preserve">
+    <value>Network &amp; Buffering</value>
+  </data>
+  <data name="Settings_BufferCard.Header" xml:space="preserve">
+    <value>Live buffer preset</value>
+  </data>
+  <data name="Settings_BufferCard.Description" xml:space="preserve">
+    <value>Balance channel switching speed against playback stability on weak networks</value>
+  </data>
+  <data name="Settings_Buffer_Fast.Content" xml:space="preserve">
+    <value>Fast switch (500ms)</value>
+  </data>
+  <data name="Settings_Buffer_Balanced.Content" xml:space="preserve">
+    <value>Balanced default (1000ms)</value>
+  </data>
+  <data name="Settings_Buffer_AntiJitter.Content" xml:space="preserve">
+    <value>Anti-jitter (2000ms)</value>
+  </data>
+  <data name="Settings_HttpReconnectCard.Header" xml:space="preserve">
+    <value>Auto-reconnect on stream drop</value>
+  </data>
+  <data name="Settings_HttpReconnectCard.Description" xml:space="preserve">
+    <value>Automatically reconnect when an HTTP/HLS live stream disconnects</value>
+  </data>
+  <data name="Settings_UserAgentCard.Header" xml:space="preserve">
+    <value>Custom User-Agent</value>
+  </data>
+  <data name="Settings_UserAgentCard.Description" xml:space="preserve">
+    <value>HTTP User-Agent sent when requesting live streams (requires engine restart)</value>
+  </data>
+  <data name="Settings_AudioSection.Text" xml:space="preserve">
+    <value>Audio Processing</value>
+  </data>
+  <data name="Settings_VolumeNormCard.Header" xml:space="preserve">
+    <value>Channel volume normalization</value>
+  </data>
+  <data name="Settings_VolumeNormCard.Description" xml:space="preserve">
+    <value>Apply dynamic range compression to level loudness across channels (requires engine restart)</value>
+  </data>
+  <data name="Settings_ResetDefaultsButton.Text" xml:space="preserve">
+    <value>Restore Defaults</value>
+  </data>
+  <data name="Settings_ReloadEngineButton.Text" xml:space="preserve">
+    <value>Restart Engine</value>
+  </data>
+  <data name="Settings_ReloadEngineButtonContainer.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Safely rebuild LibVLC and resume playback to apply hardware decoding, compressor, or User-Agent changes</value>
+  </data>
+
+  <!-- Settings Tab 3: About -->
+  <data name="Settings_CloneRepository.Header" xml:space="preserve">
+    <value>Clone this repository</value>
+  </data>
+  <data name="Settings_BugRequest.Header" xml:space="preserve">
+    <value>Report a bug or request a feature</value>
+  </data>
+  <data name="Settings_LogsCard.Header" xml:space="preserve">
+    <value>Diagnostic logs</value>
+  </data>
+  <data name="Settings_Logs_TotalSize" xml:space="preserve">
+    <value>Total log size: {0}</value>
+  </data>
+  <data name="Settings_Dependencies.Header" xml:space="preserve">
+    <value>Dependencies &amp; references</value>
+  </data>
+
+  <!-- Common & Notifications -->
+  <data name="Common_Success_Title" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Common_Error_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Settings_StartupDisabled_Title" xml:space="preserve">
+    <value>Startup disabled</value>
+  </data>
+  <data name="Settings_StartupDisabled_UserMessage" xml:space="preserve">
+    <value>Startup is disabled in Task Manager. Please re-enable it in Windows Settings.</value>
+  </data>
+  <data name="Settings_StartupDisabled_PolicyMessage" xml:space="preserve">
+    <value>This setting is disabled by system group policy.</value>
+  </data>
+  <data name="Settings_StartupFailed_Message" xml:space="preserve">
+    <value>Failed to update launch at startup setting.</value>
+  </data>
+  <data name="Settings_LanguageChanged_Title" xml:space="preserve">
+    <value>Language Changed</value>
+  </data>
+  <data name="Settings_LanguageChanged_Message" xml:space="preserve">
+    <value>Restart Lumio to apply the new display language across all views.</value>
+  </data>
+  <data name="Settings_LanguageChanged_Restart" xml:space="preserve">
+    <value>Restart Now</value>
+  </data>
+  <data name="Settings_LanguageChanged_RestartButton.Text" xml:space="preserve">
+    <value>Restart Now</value>
+  </data>
+  <data name="Settings_EngineReloaded_Title" xml:space="preserve">
+    <value>Engine Reloaded</value>
+  </data>
+  <data name="Settings_EngineReloaded_Message" xml:space="preserve">
+    <value>Updated LibVLC engine settings are now active.</value>
+  </data>
+  <data name="Settings_EngineReloadFailed_Title" xml:space="preserve">
+    <value>Reload Failed</value>
+  </data>
+  <data name="Settings_ResetDefaults_Title" xml:space="preserve">
+    <value>Defaults Restored</value>
+  </data>
+  <data name="Settings_ResetDefaults_Message" xml:space="preserve">
+    <value>Playback and enhancement settings have been reset to recommended defaults.</value>
+  </data>
+  <data name="Settings_SaveFailed_Title" xml:space="preserve">
+    <value>Save Failed</value>
+  </data>
+  <data name="Settings_ImportFailed_Title" xml:space="preserve">
+    <value>Import Failed</value>
+  </data>
+  <data name="Settings_ImportSuccess_Title" xml:space="preserve">
+    <value>Source Imported</value>
+  </data>
+  <data name="Settings_ImportSuccess_MessageFormat" xml:space="preserve">
+    <value>Imported "{0}" with {1} channels.</value>
+  </data>
+  <data name="Settings_SyncFailed_Title" xml:space="preserve">
+    <value>Sync Failed</value>
+  </data>
+  <data name="Settings_SyncSuccess_Title" xml:space="preserve">
+    <value>Sync Complete</value>
+  </data>
+  <data name="Settings_SyncSuccess_MessageFormat" xml:space="preserve">
+    <value>"{0}" updated with {1} channels.</value>
+  </data>
+  <data name="Settings_SyncAllComplete_Title" xml:space="preserve">
+    <value>All Sources Synced</value>
+  </data>
+  <data name="Settings_SyncAllComplete_MessageFormat" xml:space="preserve">
+    <value>Synced {0} sources with {1} channels total.</value>
+  </data>
+  <data name="Settings_SyncAllNone_Title" xml:space="preserve">
+    <value>No Remote Sources</value>
+  </data>
+  <data name="Settings_SyncAllNone_Message" xml:space="preserve">
+    <value>There are no remote playlist sources configured to sync.</value>
+  </data>
+  <data name="Settings_DeleteSource_Title" xml:space="preserve">
+    <value>Source Deleted</value>
+  </data>
+  <data name="Settings_DeleteSource_MessageFormat" xml:space="preserve">
+    <value>Removed "{0}" and its associated channels.</value>
+  </data>
+  <data name="Settings_LogsOpenFailed_Message" xml:space="preserve">
+    <value>Failed to open the log directory.</value>
+  </data>
+  <data name="Settings_RepositoryCopied_Message" xml:space="preserve">
+    <value>Clone command copied to clipboard.</value>
+  </data>
+  <data name="Settings_RepositoryCopyFailed_Message" xml:space="preserve">
+    <value>Failed to copy repository URL.</value>
+  </data>
+  <data name="Settings_BugRequestOpenFailed_Message" xml:space="preserve">
+    <value>Failed to open the issue tracker link.</value>
+  </data>
+</root>

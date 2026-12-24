@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="Lumio.WinUI.Controls.Landing"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid
+        x:Name="LandingRootGrid"
+        Background="{ThemeResource TheaterStandbyGradientBrush}"
+        IsHitTestVisible="True">
+
+        <Grid
+            x:Name="HeroStage"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <StackPanel HorizontalAlignment="Center" Spacing="16">
+                <!--  Logo + 同心波纹扩散层（呼应新版 Logo 广播流光波纹）  -->
+                <Grid
+                    Width="156"
+                    Height="156"
+                    HorizontalAlignment="Center">
+                    <Ellipse
+                        x:Name="RippleRingOuter"
+                        Width="124"
+                        Height="124"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Stroke="{ThemeResource BrandAccentBrush}"
+                        StrokeThickness="1.5" />
+
+                    <Ellipse
+                        x:Name="RippleRingInner"
+                        Width="108"
+                        Height="108"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Stroke="{ThemeResource BrandAccentBrush}"
+                        StrokeThickness="1.8" />
+
+                    <Border
+                        x:Name="LogoContainer"
+                        Width="96"
+                        Height="96"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        CornerRadius="22"
+                        Translation="0,0,32">
+                        <Border.Shadow>
+                            <ThemeShadow />
+                        </Border.Shadow>
+                        <Image
+                            Width="96"
+                            Height="96"
+                            Source="ms-appx:///Assets/Square44x44Logo.altform-unplated_targetsize-256.png"
+                            Stretch="UniformToFill" />
+                    </Border>
+                </Grid>
+
+                <!--  应用标题  -->
+                <StackPanel
+                    x:Name="TitleStack"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <TextBlock
+                        FontSize="28"
+                        FontWeight="Bold"
+                        Foreground="{ThemeResource TheaterTextPrimaryBrush}"
+                        Text="Lumio" />
+                    <TextBlock
+                        x:Uid="AppBrandSubtitle"
+                        Margin="0,0,0,3"
+                        VerticalAlignment="Bottom"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource BrandAccentBrush}" />
+                </StackPanel>
+
+                <!--  Slogan  -->
+                <TextBlock
+                    x:Name="SloganText"
+                    x:Uid="AppSlogan"
+                    HorizontalAlignment="Center"
+                    FontSize="13.5"
+                    Foreground="{ThemeResource TheaterTextSecondaryBrush}" />
+
+                <!--  底部流光进度线  -->
+                <Border
+                    x:Name="FlowAccentTrack"
+                    Width="148"
+                    Height="3"
+                    Margin="0,6,0,0"
+                    HorizontalAlignment="Center"
+                    Background="{ThemeResource SurfaceSubtleBorderBrush}"
+                    CornerRadius="2">
+                    <Border
+                        x:Name="FlowAccentBar"
+                        HorizontalAlignment="Stretch"
+                        CornerRadius="2">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="#38BDF8" />
+                                <GradientStop Offset="0.55" Color="#2563EB" />
+                                <GradientStop Offset="1" Color="#60CDFF" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

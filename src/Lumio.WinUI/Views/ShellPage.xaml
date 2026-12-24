@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Lumio.WinUI.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ani="using:CommunityToolkit.WinUI.Animations"
+    xmlns:controls="using:Lumio.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="using:Microsoft.Xaml.Interactivity"
+    xmlns:local="using:Lumio.WinUI.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:notify="using:Lumio.WinUI.Services.Notifications.Models"
+    mc:Ignorable="d">
+
+    <Grid>
+        <Frame x:Name="NavigationFrame" />
+
+        <!--  沉浸模式（全屏 / 画中画）下自动隐藏顶部标题栏，3秒静置时随悬浮层同步淡出  -->
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="{x:Bind ViewModel.TitleBarText, Mode=OneWay}"
+            Height="48"
+            VerticalAlignment="Top"
+            Background="Transparent"
+            IsBackButtonEnabled="{x:Bind ViewModel.IsBackEnabled, Mode=OneWay}"
+            IsBackButtonVisible="{x:Bind NavigationFrame.CanGoBack, Mode=OneWay}"
+            IsPaneToggleButtonVisible="False"
+            IsTabStop="False"
+            Opacity="{x:Bind ViewModel.ChromeOpacity, Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.TitleBarVisibility, Mode=OneWay}">
+            <TitleBar.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.28" />
+            </TitleBar.OpacityTransition>
+            <i:Interaction.Behaviors>
+                <i:EventTriggerBehavior EventName="BackRequested">
+                    <i:InvokeCommandAction Command="{x:Bind ViewModel.BackCommand}" />
+                </i:EventTriggerBehavior>
+            </i:Interaction.Behaviors>
+            <TitleBar.RightHeader>
+                <StackPanel
+                    x:Name="TitleBarActionButtons"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        x:Uid="Shell_SettingsButtonContainer"
+                        Height="32"
+                        Padding="10,0"
+                        Background="{ThemeResource TheaterPillSurfaceBrush}"
+                        BorderBrush="{ThemeResource GlassSpecularRimBrush}"
+                        BorderThickness="1"
+                        Command="{x:Bind ViewModel.OpenSettingsCommand}"
+                        CornerRadius="{StaticResource ControlCornerRadius}"
+                        Visibility="{x:Bind ViewModel.FullControlsVisibility, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <FontIcon FontSize="12.5" Glyph="&#xE713;" />
+                            <TextBlock
+                                x:Uid="Shell_SettingsButton"
+                                VerticalAlignment="Center"
+                                FontSize="12" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        Height="32"
+                        Padding="10,0"
+                        Background="{ThemeResource TheaterPillSurfaceBrush}"
+                        BorderBrush="{ThemeResource GlassSpecularRimBrush}"
+                        BorderThickness="1"
+                        Command="{x:Bind ViewModel.ToggleAlwaysOnTopCommand}"
+                        CornerRadius="{StaticResource ControlCornerRadius}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.PinToolTip, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <FontIcon FontSize="12.5" Glyph="{x:Bind ViewModel.PinGlyph, Mode=OneWay}" />
+                            <TextBlock
+                                x:Uid="Shell_PinButton"
+                                VerticalAlignment="Center"
+                                FontSize="12" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </TitleBar.RightHeader>
+        </TitleBar>
+
+        <!--  应用内悬浮通知队列（对接 INotificationService InApp 通知）  -->
+        <ItemsRepeater
+            MaxWidth="380"
+            Margin="0,58,16,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Canvas.ZIndex="100"
+            ItemsSource="{x:Bind ViewModel.ActiveNotifications, Mode=OneWay}">
+            <ItemsRepeater.Layout>
+                <StackLayout Orientation="Vertical" Spacing="8" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="notify:NotificationMessage">
+                    <Grid>
+                        <ani:Implicit.ShowAnimations>
+                            <ani:TranslationAnimation
+                                EasingMode="EaseOut"
+                                EasingType="Cubic"
+                                From="48,0,0"
+                                To="0,0,0"
+                                Duration="0:0:0.28" />
+                            <ani:OpacityAnimation
+                                EasingMode="EaseOut"
+                                EasingType="Cubic"
+                                From="0"
+                                To="1"
+                                Duration="0:0:0.22" />
+                        </ani:Implicit.ShowAnimations>
+                        <ani:Implicit.HideAnimations>
+                            <ani:TranslationAnimation
+                                EasingMode="EaseIn"
+                                EasingType="Cubic"
+                                To="48,0,0"
+                                Duration="0:0:0.22" />
+                            <ani:OpacityAnimation
+                                EasingMode="EaseIn"
+                                EasingType="Cubic"
+                                To="0"
+                                Duration="0:0:0.18" />
+                        </ani:Implicit.HideAnimations>
+                        <ani:Implicit.Animations>
+                            <ani:OffsetAnimation
+                                EasingMode="EaseOut"
+                                EasingType="Cubic"
+                                Duration="0:0:0.24" />
+                        </ani:Implicit.Animations>
+
+                        <InfoBar
+                            Title="{x:Bind Title}"
+                            CloseButtonClick="OnNotificationClosed"
+                            IsClosable="True"
+                            IsOpen="True"
+                            Message="{x:Bind Message}"
+                            Severity="{x:Bind local:ShellPage.ToInfoBarSeverity(Severity)}"
+                            Tag="{x:Bind}">
+                            <InfoBar.ActionButton>
+                                <Button
+                                    Click="OnNotificationActionClick"
+                                    Content="{x:Bind ActionText}"
+                                    Tag="{x:Bind}"
+                                    Visibility="{x:Bind ActionButtonVisibility}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                    </Grid>
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+        <!--  启动欢迎着陆动画层（播放完成后自动淡出隐藏）  -->
+        <controls:Landing x:Name="AppLandingOverlay" Canvas.ZIndex="200" />
+    </Grid>
+</Page>

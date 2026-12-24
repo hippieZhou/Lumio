@@ -1,0 +1,50 @@
+name: 📡 直播源兼容 / 协议支持反馈
+description: 反馈特定 M3U 格式解析、EPG 节目单格式或流媒体协议/编码的兼容性问题
+title: "[Compatibility]: "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        如果你遇到特定 M3U 订阅格式无法正确解析、某类直播流协议/音视频编码无法正常播放，或希望支持新的扩展标签，欢迎在这里反馈！
+        **隐私提醒**：请务必对私有源 URL、鉴权 Token 或内网地址进行脱敏处理后再提交。
+
+  - type: dropdown
+    id: stream-type
+    attributes:
+      label: 涉及类型 / 协议
+      options:
+        - HLS (.m3u8)
+        - HTTP-TS / HTTP-FLV
+        - RTSP / RTMP
+        - UDP / RTP 组播
+        - M3U / M3U8 列表格式解析（台标 / 分组 / 属性）
+        - EPG 节目单匹配（XMLTV 等）
+        - 其他协议或格式
+    validations:
+      required: true
+
+  - type: input
+    id: codec-info
+    attributes:
+      label: 编码与网络特征（可选）
+      description: 如已知视频/音频编码、分辨率或网络环境（如 IPv6、需要特定 User-Agent/Referer），请填写
+      placeholder: 例如：HEVC 4K HDR 50fps / 1080i50 / AC-3 / 需要自定义 User-Agent
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 实际表现与期望结果
+      description: 说明在 Lumio 中的实际表现，以及在 VLC / PotPlayer 等其他播放器中是否正常
+      placeholder: 例如：在 PotPlayer 中可正常播放，在 Lumio 中提示连接超时或只有画面没有声音……
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: 脱敏后的样本或报文信息（可选）
+      description: 可粘贴脱敏后的 #EXTINF 条目示例或响应头信息，切勿包含个人账号或有效 Token
+      placeholder: |
+        #EXTINF:-1 tvg-id="..." tvg-name="..." group-title="...",频道名称
+        http://example.com/live/stream.m3u8
