@@ -242,6 +242,8 @@ public sealed partial class PlaybackControlViewModel : ViewModelBase
         CurrentLine = AvailableLines.FirstOrDefault();
         ActiveLineLabel = CurrentLine?.DisplayLabel ?? $"线路 1 ({channel.LatencyMs}ms)";
         ActiveQualityLabel = CurrentLine?.QualityLabel ?? channel.QualityDisplay;
+        IsVideoActive = false;
+        IsBuffering = true;
         HasPlaybackError = false;
         BufferingMessage = string.Format(CultureInfo.CurrentCulture, "Player_SwitchingChannelFormat".GetLocalized(), channel.Name);
         _liveElapsed = TimeSpan.Zero;
@@ -337,6 +339,8 @@ public sealed partial class PlaybackControlViewModel : ViewModelBase
             return;
         }
 
+        IsVideoActive = false;
+        IsBuffering = true;
         HasPlaybackError = false;
         BufferingMessage = string.Format(CultureInfo.CurrentCulture, "Player_ReconnectingFormat".GetLocalized(), CurrentChannel.Name);
         _liveElapsed = TimeSpan.Zero;
@@ -392,6 +396,9 @@ public sealed partial class PlaybackControlViewModel : ViewModelBase
             CurrentChannel.LatencyMs = line.LatencyMs;
         }
 
+        IsVideoActive = false;
+        IsBuffering = true;
+        HasPlaybackError = false;
         BufferingMessage = string.Format(CultureInfo.CurrentCulture, "Player_SwitchingLineFormat".GetLocalized(), line.Name);
 
         if (_playbackEngine is not null)

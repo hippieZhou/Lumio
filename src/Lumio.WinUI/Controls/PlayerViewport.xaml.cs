@@ -123,6 +123,9 @@ public sealed partial class PlayerViewport : UserControl
     public static Visibility ToVisibility(bool value)
         => value ? Visibility.Visible : Visibility.Collapsed;
 
+    public static double ToVideoOpacity(bool isVideoPlaying)
+        => isVideoPlaying ? 1.0 : 0.0;
+
     public static Visibility ToStandbyVisibility(bool isVideoPlaying, bool hasError)
         => !isVideoPlaying && !hasError ? Visibility.Visible : Visibility.Collapsed;
 

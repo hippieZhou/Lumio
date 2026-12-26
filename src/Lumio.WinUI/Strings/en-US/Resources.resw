@@ -425,6 +425,39 @@
   <data name="Settings_LogsCard.Header" xml:space="preserve">
     <value>Diagnostic logs</value>
   </data>
+  <data name="Settings_ShortcutsExpander.Header" xml:space="preserve">
+    <value>Keyboard shortcuts &amp; gestures</value>
+  </data>
+  <data name="Settings_ShortcutsExpander.Description" xml:space="preserve">
+    <value>View supported keyboard shortcuts and mouse controls</value>
+  </data>
+  <data name="Settings_Shortcut_Search.Header" xml:space="preserve">
+    <value>Search channels</value>
+  </data>
+  <data name="Settings_Shortcut_Search.Description" xml:space="preserve">
+    <value>Open the channel drawer and focus the search box</value>
+  </data>
+  <data name="Settings_Shortcut_PlayPause.Header" xml:space="preserve">
+    <value>Play / Pause</value>
+  </data>
+  <data name="Settings_Shortcut_SwitchChannel.Header" xml:space="preserve">
+    <value>Previous / Next channel</value>
+  </data>
+  <data name="Settings_Shortcut_ExitFullscreen.Header" xml:space="preserve">
+    <value>Exit Fullscreen or Picture-in-Picture</value>
+  </data>
+  <data name="Settings_Shortcut_ToggleFullscreen.Header" xml:space="preserve">
+    <value>Toggle Fullscreen</value>
+  </data>
+  <data name="Settings_Shortcut_DoubleClickKey.Text" xml:space="preserve">
+    <value>Double-click video</value>
+  </data>
+  <data name="Settings_Shortcut_Volume.Header" xml:space="preserve">
+    <value>Adjust volume (±5%)</value>
+  </data>
+  <data name="Settings_Shortcut_MouseWheelKey.Text" xml:space="preserve">
+    <value>Scroll on video</value>
+  </data>
   <data name="Settings_Logs_TotalSize" xml:space="preserve">
     <value>Total log size: {0}</value>
   </data>

@@ -40,6 +40,11 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
     private int _viewportHeight;
     private int? _lastVideoWidth;
     private VideoFillMode _fillMode = VideoFillMode.UniformToFill;
+    private long _playGeneration;
+    private volatile bool _awaitingNewMediaOpen;
+    private volatile bool _hasVoutForCurrentMedia;
+    private volatile bool _hasPresentedFrameForCurrentMedia;
+    private volatile bool _isCurrentMediaPlaying;
     private bool _disposed;
 
     public LibVlcPlaybackEngine(
@@ -305,6 +310,12 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
             return;
         }
 
+        var generation = Interlocked.Increment(ref _playGeneration);
+        _awaitingNewMediaOpen = true;
+        _hasVoutForCurrentMedia = false;
+        _hasPresentedFrameForCurrentMedia = false;
+        _isCurrentMediaPlaying = false;
+
         CurrentStreamUrl = streamUrl;
         _lastVideoWidth = null;
         TransitionTo(PlaybackState.Buffering, "正在连接直播流...");
@@ -312,7 +323,7 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
         await _opLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            if (_disposed)
+            if (_disposed || generation != Volatile.Read(ref _playGeneration))
             {
                 return;
             }
@@ -328,6 +339,11 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
 
             await Task.Run(() =>
             {
+                if (_disposed || generation != Volatile.Read(ref _playGeneration))
+                {
+                    return;
+                }
+
                 var nextMedia = CreateMedia(_libVlc, streamUrl, optionsSnapshot, knownWidth);
                 var previousMedia = _currentMedia;
                 _currentMedia = nextMedia;
@@ -345,8 +361,11 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to start playback for {Url}", streamUrl);
-            TransitionTo(PlaybackState.Error, $"播放失败：{ex.Message}");
+            if (generation == Volatile.Read(ref _playGeneration))
+            {
+                _logger.LogError(ex, "Failed to start playback for {Url}", streamUrl);
+                TransitionTo(PlaybackState.Error, $"播放失败：{ex.Message}");
+            }
         }
         finally
         {
@@ -418,6 +437,12 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
         {
             return;
         }
+
+        _ = Interlocked.Increment(ref _playGeneration);
+        _awaitingNewMediaOpen = false;
+        _hasVoutForCurrentMedia = false;
+        _hasPresentedFrameForCurrentMedia = false;
+        _isCurrentMediaPlaying = false;
 
         await _opLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -618,6 +643,7 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
         player.EndReached += OnPlayerEndReached;
         player.EncounteredError += OnPlayerEncounteredError;
         player.Vout += OnPlayerVout;
+        player.TimeChanged += OnPlayerTimeChanged;
     }
 
     private void UnsubscribePlayerEvents(MediaPlayer player)
@@ -630,6 +656,7 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
         player.EndReached -= OnPlayerEndReached;
         player.EncounteredError -= OnPlayerEncounteredError;
         player.Vout -= OnPlayerVout;
+        player.TimeChanged -= OnPlayerTimeChanged;
     }
 
     private void DetachCurrentPlayerUnsafe()
@@ -660,51 +687,164 @@ public sealed class LibVlcPlaybackEngine : IPlaybackEngine, IPlaybackEngineServi
 
     private void OnPlayerOpening(object? sender, EventArgs e)
     {
+        _awaitingNewMediaOpen = false;
+        _hasVoutForCurrentMedia = false;
+        _hasPresentedFrameForCurrentMedia = false;
+        _isCurrentMediaPlaying = false;
         TransitionTo(PlaybackState.Buffering, "正在连接直播流...");
     }
 
     private void OnPlayerBuffering(object? sender, MediaPlayerBufferingEventArgs e)
     {
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
         if (e.Cache < 100f)
         {
             TransitionTo(PlaybackState.Buffering, $"正在缓冲 {(int)MathF.Round(e.Cache)}%...");
         }
         else
         {
-            TransitionTo(PlaybackState.Playing, "直播中");
+            _isCurrentMediaPlaying = true;
+            if (_hasVoutForCurrentMedia && _hasPresentedFrameForCurrentMedia)
+            {
+                TransitionTo(PlaybackState.Playing, "直播中");
+            }
+            else
+            {
+                ScheduleRevealFallback(Volatile.Read(ref _playGeneration), delayMs: _hasVoutForCurrentMedia ? 300 : 1200);
+            }
         }
     }
 
     private void OnPlayerPlaying(object? sender, EventArgs e)
     {
-        TransitionTo(PlaybackState.Playing, "直播中");
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
+        _isCurrentMediaPlaying = true;
         SyncFormatAndFillAsync();
+
+        if (_hasVoutForCurrentMedia && _hasPresentedFrameForCurrentMedia)
+        {
+            TransitionTo(PlaybackState.Playing, "直播中");
+        }
+        else
+        {
+            ScheduleRevealFallback(Volatile.Read(ref _playGeneration), delayMs: _hasVoutForCurrentMedia ? 300 : 1200);
+        }
     }
 
     private void OnPlayerVout(object? sender, MediaPlayerVoutEventArgs e)
     {
-        SyncFormatAndFillAsync();
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
+        if (e.Count > 0)
+        {
+            _hasVoutForCurrentMedia = true;
+            SyncFormatAndFillAsync();
+
+            if (_isCurrentMediaPlaying && _hasPresentedFrameForCurrentMedia)
+            {
+                TransitionTo(PlaybackState.Playing, "直播中");
+            }
+            else
+            {
+                // Ensure streams with broken PTS timestamps still reveal promptly after vout is ready.
+                ScheduleRevealFallback(Volatile.Read(ref _playGeneration), delayMs: 300);
+            }
+        }
+    }
+
+    private void OnPlayerTimeChanged(object? sender, MediaPlayerTimeChangedEventArgs e)
+    {
+        if (_awaitingNewMediaOpen || _hasPresentedFrameForCurrentMedia)
+        {
+            return;
+        }
+
+        if (_hasVoutForCurrentMedia && e.Time > 0)
+        {
+            _hasPresentedFrameForCurrentMedia = true;
+            SyncFormatAndFillAsync();
+            if (_isCurrentMediaPlaying || State == PlaybackState.Buffering)
+            {
+                TransitionTo(PlaybackState.Playing, "直播中");
+            }
+        }
     }
 
     private void OnPlayerPaused(object? sender, EventArgs e)
     {
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
         TransitionTo(PlaybackState.Paused, "已暂停");
     }
 
     private void OnPlayerStopped(object? sender, EventArgs e)
     {
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
+        _isCurrentMediaPlaying = false;
+        _hasVoutForCurrentMedia = false;
+        _hasPresentedFrameForCurrentMedia = false;
         TransitionTo(PlaybackState.Stopped, "已停止");
     }
 
     private void OnPlayerEndReached(object? sender, EventArgs e)
     {
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
+        _isCurrentMediaPlaying = false;
         TransitionTo(PlaybackState.Stopped, "直播流已结束");
     }
 
     private void OnPlayerEncounteredError(object? sender, EventArgs e)
     {
+        if (_awaitingNewMediaOpen)
+        {
+            return;
+        }
+
+        _isCurrentMediaPlaying = false;
         _logger.LogWarning("LibVLC encountered playback error for {Url}", CurrentStreamUrl);
         TransitionTo(PlaybackState.Error, "流媒体播放失败，请尝试切换频道或线路");
+    }
+
+    private void ScheduleRevealFallback(long generation, int delayMs)
+    {
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(delayMs).ConfigureAwait(false);
+            if (_disposed ||
+                generation != Volatile.Read(ref _playGeneration) ||
+                _awaitingNewMediaOpen ||
+                !_isCurrentMediaPlaying ||
+                State != PlaybackState.Buffering)
+            {
+                return;
+            }
+
+            _hasPresentedFrameForCurrentMedia = true;
+            SyncFormatAndFillAsync();
+            TransitionTo(PlaybackState.Playing, "直播中");
+        });
     }
 
     private void SyncFormatAndFillAsync()

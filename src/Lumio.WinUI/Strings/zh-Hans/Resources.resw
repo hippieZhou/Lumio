@@ -425,6 +425,39 @@
   <data name="Settings_LogsCard.Header" xml:space="preserve">
     <value>诊断日志</value>
   </data>
+  <data name="Settings_ShortcutsExpander.Header" xml:space="preserve">
+    <value>快捷键与手势</value>
+  </data>
+  <data name="Settings_ShortcutsExpander.Description" xml:space="preserve">
+    <value>查看播放器支持的键盘快捷键与鼠标操作</value>
+  </data>
+  <data name="Settings_Shortcut_Search.Header" xml:space="preserve">
+    <value>搜索频道</value>
+  </data>
+  <data name="Settings_Shortcut_Search.Description" xml:space="preserve">
+    <value>打开左侧频道抽屉并聚焦搜索框</value>
+  </data>
+  <data name="Settings_Shortcut_PlayPause.Header" xml:space="preserve">
+    <value>播放 / 暂停</value>
+  </data>
+  <data name="Settings_Shortcut_SwitchChannel.Header" xml:space="preserve">
+    <value>切换上一台 / 下一台频道</value>
+  </data>
+  <data name="Settings_Shortcut_ExitFullscreen.Header" xml:space="preserve">
+    <value>退出全屏或画中画模式</value>
+  </data>
+  <data name="Settings_Shortcut_ToggleFullscreen.Header" xml:space="preserve">
+    <value>切换全屏模式</value>
+  </data>
+  <data name="Settings_Shortcut_DoubleClickKey.Text" xml:space="preserve">
+    <value>双击视频画面</value>
+  </data>
+  <data name="Settings_Shortcut_Volume.Header" xml:space="preserve">
+    <value>调节音量（±5%）</value>
+  </data>
+  <data name="Settings_Shortcut_MouseWheelKey.Text" xml:space="preserve">
+    <value>视频画面滚轮</value>
+  </data>
   <data name="Settings_Logs_TotalSize" xml:space="preserve">
     <value>日志总大小：{0}</value>
   </data>

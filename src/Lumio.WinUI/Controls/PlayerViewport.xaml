@@ -17,13 +17,14 @@
             IsHitTestVisible="False"
             Visibility="{x:Bind local:PlayerViewport.ToVisibility(IsVideoPlaying), Mode=OneWay}" />
 
-        <!--  满窗原生 LibVLCSharp 视频渲染宿主 (内置 D3D11 SwapChainPanel)  -->
+        <!--  满窗原生 LibVLCSharp 视频渲染宿主 (内置 D3D11 SwapChainPanel)；仅用 Opacity 隐藏，避免销毁 SwapChain  -->
         <vlc:VideoView
             x:Name="PrimaryVideoView"
             Margin="0,-1,0,0"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
-            Initialized="OnPrimaryVideoViewInitialized" />
+            Initialized="OnPrimaryVideoViewInitialized"
+            Opacity="{x:Bind local:PlayerViewport.ToVideoOpacity(IsVideoPlaying), Mode=OneWay}" />
 
         <!--  无视频信号且无报错时的影院氛围待机画布（结合 Shimmer 流光骨架动效）  -->
         <Grid
