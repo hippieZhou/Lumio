@@ -1,6 +1,6 @@
 # Privacy Policy — Lumio Player
 
-English | [简体中文](PRIVACY_POLICY.md)
+English | [简体中文](PRIVACY.md)
 
 **Last Updated:** December 25, 2026  
 **Application:** Lumio Player (Lumio)  

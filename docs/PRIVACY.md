@@ -1,6 +1,6 @@
 # 隐私策略 — Lumio Player（映流）
 
-简体中文 | [English](PRIVACY_POLICY.en.md)
+简体中文 | [English](PRIVACY.en.md)
 
 **最后更新日期：** 2026 年 12 月 25 日  
 **应用名称：** Lumio Player（映流）  

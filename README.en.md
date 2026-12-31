@@ -18,8 +18,8 @@ English | [简体中文](README.md)
 <br />
 <br />
 
-<a href="https://apps.microsoft.com/detail/9P391697N3N6?hl=en-us&gl=US">
-  <img src="https://img.shields.io/badge/Microsoft%20Store-Get%20it%20from%20Microsoft-0078D4?style=for-the-badge&logo=microsoftstore&logoColor=white" alt="Get Lumio Player from Microsoft Store" height="40" />
+<a href="https://get.microsoft.com/installer/download/9P391697N3N6?referrer=appbadge" target="_self">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" />
 </a>
 
 </div>
@@ -118,7 +118,7 @@ Lumio is strictly a local IPTV / streaming media player client. It **does not in
 
 ## 🔒 Privacy Policy
 
-Lumio stores playlists, preferences, and diagnostic logs exclusively on your local device and does not collect or transmit any personal information. See the full [Privacy Policy](docs/PRIVACY_POLICY.en.md) for details.
+Lumio stores playlists, preferences, and diagnostic logs exclusively on your local device and does not collect or transmit any personal information. See the full [Privacy Policy](docs/PRIVACY.en.md) for details.
 
 ---
 

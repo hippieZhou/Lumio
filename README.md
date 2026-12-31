@@ -18,8 +18,8 @@
 <br />
 <br />
 
-<a href="https://apps.microsoft.com/detail/9P391697N3N6?hl=zh-cn&gl=CN">
-  <img src="https://img.shields.io/badge/Microsoft%20Store-%E7%AB%8B%E5%8D%B3%E4%B8%8B%E8%BD%BD-0078D4?style=for-the-badge&logo=microsoftstore&logoColor=white" alt="从 Microsoft Store 获取 Lumio Player" height="40" />
+<a href="https://get.microsoft.com/installer/download/9P391697N3N6?referrer=appbadge" target="_self">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" />
 </a>
 
 </div>
@@ -118,7 +118,7 @@ Lumio（映流）仅作为本地 IPTV / 流媒体播放客户端工具，**不�
 
 ## 🔒 隐私策略
 
-Lumio（映流）仅在您的本地设备保存订阅源、偏好设置与运行日志，不收集或上传任何个人身份信息。详情请参阅 [隐私策略](docs/PRIVACY_POLICY.md)。
+Lumio（映流）仅在您的本地设备保存订阅源、偏好设置与运行日志，不收集或上传任何个人身份信息。详情请参阅 [隐私策略](docs/PRIVACY.md)。
 
 ---
 
